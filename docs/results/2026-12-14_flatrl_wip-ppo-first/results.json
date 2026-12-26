@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-ppo-first",
+ "status": "ok",
+ "started": "2026-12-14T14:26:01",
+ "git": {
+  "sha": null,
+  "dirty": null
+ },
+ "prediction": "PPO from scratch (lr 1e-3, 4096 envs x 16 steps) reaches >=0.85 train_dist within 300 iters but needs >30 s train time; tails comparable to or better than APG on holdout_dr",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "ppo",
+ "seed": 0,
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.01513671875,
+   "v_rmse_p95": 0.5306628346443176,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.0020000000949949026
+  },
+  "param_shift": {
+   "success": 0.7099609375,
+   "violation_rate": 0.3037109375,
+   "v_rmse_p95": 0.5392892360687256,
+   "peak_tau_p95": 5.599999904632568,
+   "sat_frac_p95": 0.02800000086426735
+  },
+  "latency_40ms": {
+   "success": 1.0,
+   "violation_rate": 0.0283203125,
+   "v_rmse_p95": 0.5621877312660217,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.006000000052154064
+  },
+  "pushes_40_80N": {
+   "success": 1.0,
+   "violation_rate": 0.740234375,
+   "v_rmse_p95": 0.8476316928863525,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.0020000000949949026
+  },
+  "ood_init": {
+   "success": 0.99169921875,
+   "violation_rate": 0.134765625,
+   "v_rmse_p95": 0.7131283283233643,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.01600000075995922
+  },
+  "train_dist": {
+   "success": 0.98681640625,
+   "violation_rate": 0.193359375,
+   "v_rmse_p95": 0.7013050317764282,
+   "peak_tau_p95": 8.701108932495117,
+   "sat_frac_p95": 0.006000000052154064
+  },
+  "holdout_dr": {
+   "success": 0.5986328125,
+   "violation_rate": 0.45361328125,
+   "v_rmse_p95": 0.6664568781852722,
+   "peak_tau_p95": 7.73267936706543,
+   "sat_frac_p95": 0.03999999910593033
+  },
+  "torque_speed": {
+   "success": 1.0,
+   "violation_rate": 0.01708984375,
+   "v_rmse_p95": 0.5375296473503113,
+   "peak_tau_p95": 7.787539482116699,
+   "sat_frac_p95": 0.0020000000949949026
+  }
+ },
+ "eval_n": 2048,
+ "train_s": 18.15,
+ "env_steps": 19660800,
+ "final": {
+  "succ_train_dist": 0.990234375,
+  "succ_holdout_dr": 0.607421875
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 61.3,
+ "finished": "2026-12-14T14:27:02"
+}

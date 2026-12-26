@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-apg-cadence5-s0",
+ "status": "ok",
+ "started": "2026-12-14T14:35:09",
+ "git": {
+  "sha": null,
+  "dirty": null
+ },
+ "prediction": "parity with mbc2rl v0.1: first eval >=0.90 at ~4 s train time (3 seeds: 4.2 +- 0.1 s)",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "apg",
+ "seed": 0,
+ "eval": {
+  "train_dist": {
+   "success": 0.923828125,
+   "violation_rate": 0.2744140625,
+   "v_rmse_p95": 0.724341094493866,
+   "peak_tau_p95": 6.033674240112305,
+   "sat_frac_p95": 0.0
+  },
+  "holdout_dr": {
+   "success": 0.291015625,
+   "violation_rate": 0.73046875,
+   "v_rmse_p95": 0.623928964138031,
+   "peak_tau_p95": 6.339733123779297,
+   "sat_frac_p95": 0.0
+  }
+ },
+ "eval_n": 1024,
+ "train_s": 16.1,
+ "env_steps": 11796480,
+ "final": {
+  "succ_train_dist": 0.921875,
+  "succ_holdout_dr": 0.306640625
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 53.7,
+ "finished": "2026-12-14T14:36:03"
+}

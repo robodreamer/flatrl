@@ -1,0 +1,54 @@
+2026-12-14_flatrl-wp02-apg  (n=5)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.006  err p95 0.496  sat p95 0.000
+   param_shift     succ 0.415+-0.015 (min 0.396)  viol 0.591  err p95 0.529  sat p95 0.000
+   latency_40ms    succ 1.000+-0.000 (min 1.000)  viol 0.017  err p95 0.537  sat p95 0.000
+   pushes_40_80N   succ 1.000+-0.000 (min 1.000)  viol 0.719  err p95 0.824  sat p95 0.000
+   ood_init        succ 0.987+-0.001 (min 0.985)  viol 0.107  err p95 0.671  sat p95 0.002
+   train_dist      succ 0.951+-0.002 (min 0.949)  viol 0.195  err p95 0.688  sat p95 0.000
+   holdout_dr      succ 0.426+-0.012 (min 0.413)  viol 0.605  err p95 0.641  sat p95 0.000
+   torque_speed    succ 1.000+-0.000 (min 1.000)  viol 0.006  err p95 0.497  sat p95 0.000
+2026-12-14_flatrl-wp02-bc  (n=5)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.024  err p95 0.551  sat p95 0.007
+   param_shift     succ 0.318+-0.008 (min 0.306)  viol 0.683  err p95 0.428  sat p95 0.044
+   latency_40ms    succ 0.615+-0.017 (min 0.581)  viol 1.000  err p95 1.018  sat p95 0.511
+   pushes_40_80N   succ 0.955+-0.002 (min 0.953)  viol 0.781  err p95 0.832  sat p95 0.020
+   ood_init        succ 0.947+-0.003 (min 0.944)  viol 0.158  err p95 0.679  sat p95 0.018
+   train_dist      succ 0.685+-0.008 (min 0.670)  viol 0.547  err p95 1.063  sat p95 0.501
+   holdout_dr      succ 0.207+-0.004 (min 0.201)  viol 0.829  err p95 0.778  sat p95 0.473
+   torque_speed    succ 0.864+-0.006 (min 0.854)  viol 0.138  err p95 0.463  sat p95 0.009
+2026-12-14_flatrl-wp02-expert  (n=1)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.030  err p95 0.564  sat p95 0.016
+   param_shift     succ 0.320+-0.000 (min 0.320)  viol 0.681  err p95 0.423  sat p95 0.060
+   latency_40ms    succ 0.619+-0.000 (min 0.619)  viol 1.000  err p95 1.032  sat p95 0.618
+   pushes_40_80N   succ 0.952+-0.000 (min 0.952)  viol 0.749  err p95 0.825  sat p95 0.036
+   ood_init        succ 0.950+-0.000 (min 0.950)  viol 0.167  err p95 0.692  sat p95 0.042
+   train_dist      succ 0.685+-0.000 (min 0.685)  viol 0.550  err p95 1.056  sat p95 0.668
+   holdout_dr      succ 0.220+-0.000 (min 0.220)  viol 0.818  err p95 0.754  sat p95 0.608
+   torque_speed    succ 0.856+-0.000 (min 0.856)  viol 0.145  err p95 0.471  sat p95 0.016
+2026-12-14_flatrl-wp02-ppo-ft  (n=5)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.008  err p95 0.513  sat p95 0.002
+   param_shift     succ 0.629+-0.091 (min 0.512)  viol 0.378  err p95 0.514  sat p95 0.007
+   latency_40ms    succ 0.991+-0.014 (min 0.965)  viol 0.035  err p95 0.563  sat p95 0.016
+   pushes_40_80N   succ 0.978+-0.036 (min 0.906)  viol 0.743  err p95 0.830  sat p95 0.005
+   ood_init        succ 0.909+-0.054 (min 0.812)  viol 0.172  err p95 0.655  sat p95 0.011
+   train_dist      succ 0.942+-0.035 (min 0.895)  viol 0.248  err p95 0.713  sat p95 0.021
+   holdout_dr      succ 0.512+-0.095 (min 0.401)  viol 0.518  err p95 0.605  sat p95 0.026
+   torque_speed    succ 0.988+-0.021 (min 0.946)  viol 0.018  err p95 0.505  sat p95 0.002
+2026-12-14_flatrl-wp02-ppo-residual  (n=5)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.018  err p95 0.534  sat p95 0.004
+   param_shift     succ 0.641+-0.090 (min 0.472)  viol 0.360  err p95 0.464  sat p95 0.019
+   latency_40ms    succ 0.984+-0.021 (min 0.941)  viol 0.064  err p95 0.594  sat p95 0.021
+   pushes_40_80N   succ 0.912+-0.147 (min 0.619)  viol 0.681  err p95 0.815  sat p95 0.006
+   ood_init        succ 0.738+-0.039 (min 0.688)  viol 0.291  err p95 0.577  sat p95 0.007
+   train_dist      succ 0.917+-0.044 (min 0.832)  viol 0.228  err p95 0.692  sat p95 0.020
+   holdout_dr      succ 0.526+-0.043 (min 0.475)  viol 0.498  err p95 0.592  sat p95 0.032
+   torque_speed    succ 0.990+-0.009 (min 0.974)  viol 0.026  err p95 0.529  sat p95 0.004
+2026-12-14_flatrl-wp02-ppo-scratch  (n=5)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.022  err p95 0.541  sat p95 0.002
+   param_shift     succ 0.683+-0.122 (min 0.545)  viol 0.338  err p95 0.570  sat p95 0.027
+   latency_40ms    succ 0.999+-0.001 (min 0.997)  viol 0.035  err p95 0.575  sat p95 0.006
+   pushes_40_80N   succ 1.000+-0.000 (min 1.000)  viol 0.774  err p95 0.869  sat p95 0.002
+   ood_init        succ 0.987+-0.010 (min 0.969)  viol 0.150  err p95 0.735  sat p95 0.016
+   train_dist      succ 0.979+-0.016 (min 0.951)  viol 0.220  err p95 0.719  sat p95 0.006
+   holdout_dr      succ 0.584+-0.102 (min 0.446)  viol 0.473  err p95 0.656  sat p95 0.034
+   torque_speed    succ 1.000+-0.000 (min 1.000)  viol 0.023  err p95 0.545  sat p95 0.002

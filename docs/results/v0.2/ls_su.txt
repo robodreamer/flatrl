@@ -1,0 +1,48 @@
+2026-12-14_flatrl-su02-apg  (n=5)
+   nominal         succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   param_shift     succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   latency_40ms    succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   pushes_2_5N     succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   ood_init        succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   train_dist      succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   holdout_dr      succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+2026-12-14_flatrl-su02-bc  (n=5)
+   nominal         succ 0.994+-0.009 (min 0.977)  viol 0.033  err p95 5.384  sat p95 0.097
+   param_shift     succ 0.987+-0.011 (min 0.971)  viol 0.017  err p95 7.032  sat p95 0.175
+   latency_40ms    succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 5.839  sat p95 0.328
+   pushes_2_5N     succ 0.986+-0.013 (min 0.962)  viol 0.053  err p95 6.205  sat p95 0.112
+   ood_init        succ 0.993+-0.009 (min 0.975)  viol 0.050  err p95 5.004  sat p95 0.090
+   train_dist      succ 0.515+-0.006 (min 0.503)  viol 0.495  err p95 10.000  sat p95 0.302
+   holdout_dr      succ 0.345+-0.013 (min 0.329)  viol 0.655  err p95 10.000  sat p95 0.418
+2026-12-14_flatrl-su02-expert  (n=1)
+   nominal         succ 1.000+-0.000 (min 1.000)  viol 0.000  err p95 5.300  sat p95 0.192
+   param_shift     succ 1.000+-0.000 (min 1.000)  viol 0.000  err p95 6.840  sat p95 0.276
+   latency_40ms    succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.564
+   pushes_2_5N     succ 1.000+-0.000 (min 1.000)  viol 0.010  err p95 6.160  sat p95 0.232
+   ood_init        succ 1.000+-0.000 (min 1.000)  viol 0.049  err p95 5.040  sat p95 0.184
+   train_dist      succ 0.498+-0.000 (min 0.498)  viol 0.505  err p95 10.000  sat p95 0.544
+   holdout_dr      succ 0.343+-0.000 (min 0.343)  viol 0.657  err p95 10.000  sat p95 0.600
+2026-12-14_flatrl-su02-ppo-ft  (n=5)
+   nominal         succ 0.730+-0.341 (min 0.086)  viol 0.364  err p95 7.288  sat p95 0.175
+   param_shift     succ 0.439+-0.454 (min 0.000)  viol 0.622  err p95 8.096  sat p95 0.233
+   latency_40ms    succ 0.868+-0.143 (min 0.594)  viol 0.277  err p95 7.092  sat p95 0.224
+   pushes_2_5N     succ 0.725+-0.201 (min 0.468)  viol 0.440  err p95 8.200  sat p95 0.185
+   ood_init        succ 0.872+-0.116 (min 0.707)  viol 0.262  err p95 6.899  sat p95 0.183
+   train_dist      succ 0.591+-0.168 (min 0.328)  viol 0.533  err p95 10.000  sat p95 0.247
+   holdout_dr      succ 0.317+-0.248 (min 0.010)  viol 0.751  err p95 10.000  sat p95 0.399
+2026-12-14_flatrl-su02-ppo-residual  (n=5)
+   nominal         succ 0.800+-0.400 (min 0.000)  viol 0.205  err p95 6.956  sat p95 0.320
+   param_shift     succ 0.765+-0.384 (min 0.000)  viol 0.249  err p95 7.644  sat p95 0.344
+   latency_40ms    succ 0.784+-0.331 (min 0.124)  viol 0.306  err p95 7.680  sat p95 0.358
+   pushes_2_5N     succ 0.807+-0.260 (min 0.298)  viol 0.247  err p95 8.171  sat p95 0.387
+   ood_init        succ 0.895+-0.209 (min 0.477)  viol 0.135  err p95 6.668  sat p95 0.310
+   train_dist      succ 0.598+-0.190 (min 0.228)  viol 0.439  err p95 10.000  sat p95 0.573
+   holdout_dr      succ 0.493+-0.225 (min 0.080)  viol 0.520  err p95 10.000  sat p95 0.582
+2026-12-14_flatrl-su02-ppo-scratch  (n=5)
+   nominal         succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   param_shift     succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   latency_40ms    succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   pushes_2_5N     succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   ood_init        succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.001
+   train_dist      succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000
+   holdout_dr      succ 0.000+-0.000 (min 0.000)  viol 1.000  err p95 10.000  sat p95 0.000

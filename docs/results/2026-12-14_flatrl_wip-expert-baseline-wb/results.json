@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-expert-baseline-wb",
+ "status": "ok",
+ "started": "2026-12-14T16:58:04",
+ "git": {
+  "sha": "a5b0bcd",
+  "dirty": true
+ },
+ "prediction": "Fixed LQR baseline (same eval seed 123 as every run): train_dist ~0.69, holdout_dr ~0.22, param_shift ~0.32, latency_40ms ~0.62, as in the first flatrl baseline.",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "expert",
+ "seed": 0,
+ "wandb": {
+  "project": "flatrl",
+  "id": "x7tjm080",
+  "group": "wip-pipeline-v0.1-s0"
+ },
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.02978515625,
+   "v_rmse_p95": 0.5636188983917236,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.01600000075995922
+  },
+  "param_shift": {
+   "success": 0.31982421875,
+   "violation_rate": 0.6806640625,
+   "v_rmse_p95": 0.4233546257019043,
+   "peak_tau_p95": 5.599999904632568,
+   "sat_frac_p95": 0.05999999865889549
+  },
+  "latency_40ms": {
+   "success": 0.61865234375,
+   "violation_rate": 1.0,
+   "v_rmse_p95": 1.032308578491211,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.6179999709129333
+  },
+  "pushes_40_80N": {
+   "success": 0.95166015625,
+   "violation_rate": 0.7490234375,
+   "v_rmse_p95": 0.8248481750488281,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.035999998450279236
+  },
+  "ood_init": {
+   "success": 0.9501953125,
+   "violation_rate": 0.1669921875,
+   "v_rmse_p95": 0.6923231482505798,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.041999999433755875
+  },
+  "train_dist": {
+   "success": 0.68505859375,
+   "violation_rate": 0.55029296875,
+   "v_rmse_p95": 1.0559065341949463,
+   "peak_tau_p95": 9.02184772491455,
+   "sat_frac_p95": 0.6679999828338623
+  },
+  "holdout_dr": {
+   "success": 0.2197265625,
+   "violation_rate": 0.81787109375,
+   "v_rmse_p95": 0.7539686560630798,
+   "peak_tau_p95": 7.856412410736084,
+   "sat_frac_p95": 0.608199954032898
+  },
+  "torque_speed": {
+   "success": 0.8564453125,
+   "violation_rate": 0.14501953125,
+   "v_rmse_p95": 0.47088441252708435,
+   "peak_tau_p95": 7.963650703430176,
+   "sat_frac_p95": 0.01600000075995922
+  }
+ },
+ "eval_n": 2048,
+ "wall_s": 10.8,
+ "finished": "2026-12-14T16:58:15",
+ "videos": {
+  "push_latency_expert.mp4": {
+   "fell_at": 4.54,
+   "steps": 227,
+   "v_rmse": 1.291879671176955,
+   "ckpt": "expert",
+   "env_steps": 0
+  },
+  "push_shift_expert.mp4": {
+   "fell_at": 1.74,
+   "steps": 87,
+   "v_rmse": 0.6117029725978499,
+   "ckpt": "expert",
+   "env_steps": 0
+  },
+  "nominal_expert.mp4": {
+   "fell_at": null,
+   "steps": 500,
+   "v_rmse": 0.6659049615020516,
+   "ckpt": "expert",
+   "env_steps": 0
+  }
+ }
+}

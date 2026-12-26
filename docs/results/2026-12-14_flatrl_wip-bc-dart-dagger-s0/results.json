@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-bc-dart-dagger-s0",
+ "status": "ok",
+ "started": "2026-12-14T16:58:18",
+ "git": {
+  "sha": "a5b0bcd",
+  "dirty": true
+ },
+ "prediction": "BC+DART (3 rounds) then DAgger (6 rounds) copies the LQR expert: every condition within +-0.04 success of the expert (train_dist 0.65-0.73, holdout_dr 0.18-0.26); v_rmse p95 within 10% of the expert; no robustness gain because labels are expert actions; train_s < 30 s.",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "bc",
+ "seed": 0,
+ "wandb": {
+  "project": "flatrl",
+  "id": "1jwy0awd",
+  "group": "wip-pipeline-v0.1-s0"
+ },
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.0244140625,
+   "v_rmse_p95": 0.5526292324066162,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.00800000037997961
+  },
+  "param_shift": {
+   "success": 0.31591796875,
+   "violation_rate": 0.68408203125,
+   "v_rmse_p95": 0.42553651332855225,
+   "peak_tau_p95": 5.599999904632568,
+   "sat_frac_p95": 0.04340002313256264
+  },
+  "latency_40ms": {
+   "success": 0.62353515625,
+   "violation_rate": 1.0,
+   "v_rmse_p95": 1.0147597789764404,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.5019999742507935
+  },
+  "pushes_40_80N": {
+   "success": 0.95458984375,
+   "violation_rate": 0.78076171875,
+   "v_rmse_p95": 0.8332631587982178,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.01600000075995922
+  },
+  "ood_init": {
+   "success": 0.94677734375,
+   "violation_rate": 0.1572265625,
+   "v_rmse_p95": 0.6755224466323853,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.016199951991438866
+  },
+  "train_dist": {
+   "success": 0.689453125,
+   "violation_rate": 0.54736328125,
+   "v_rmse_p95": 1.0681160688400269,
+   "peak_tau_p95": 9.008091926574707,
+   "sat_frac_p95": 0.49399998784065247
+  },
+  "holdout_dr": {
+   "success": 0.20849609375,
+   "violation_rate": 0.828125,
+   "v_rmse_p95": 0.7671628594398499,
+   "peak_tau_p95": 7.876011848449707,
+   "sat_frac_p95": 0.4519999921321869
+  },
+  "torque_speed": {
+   "success": 0.86669921875,
+   "violation_rate": 0.13525390625,
+   "v_rmse_p95": 0.46263420581817627,
+   "peak_tau_p95": 7.962380409240723,
+   "sat_frac_p95": 0.009999999776482582
+  }
+ },
+ "eval_n": 2048,
+ "train_s": 5.58,
+ "env_steps": 4608000,
+ "final": {
+  "succ_train_dist": 0.68359375,
+  "eval/train_dist/success": 0.68359375,
+  "eval/train_dist/violation_rate": 0.53515625,
+  "eval/train_dist/v_rmse_p95": 1.0544934272766113,
+  "eval/train_dist/v_rmse_worst": 1.576236367225647,
+  "eval/train_dist/sat_frac_p95": 0.4901999533176422,
+  "eval/train_dist/peak_tau_p95": 8.9166898727417,
+  "eval/train_dist/rew_vel": 0.5047106146812439,
+  "eval/train_dist/rew_pos": 0.6382961273193359,
+  "eval/train_dist/rew_tilt": 0.7352237105369568,
+  "eval/train_dist/rew_thd": -1.0438355207443237,
+  "eval/train_dist/rew_act": -0.2524116039276123,
+  "eval/train_dist/rew_dact": -0.09716954082250595,
+  "eval/train_dist/rew_fall": -0.0007592373876832426,
+  "succ_holdout_dr": 0.185546875,
+  "eval/holdout_dr/success": 0.185546875,
+  "eval/holdout_dr/violation_rate": 0.83203125,
+  "eval/holdout_dr/v_rmse_p95": 0.6818231344223022,
+  "eval/holdout_dr/v_rmse_worst": 0.8409638404846191,
+  "eval/holdout_dr/sat_frac_p95": 0.25859981775283813,
+  "eval/holdout_dr/peak_tau_p95": 7.712398052215576
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 37.0,
+ "finished": "2026-12-14T16:58:55",
+ "videos": {
+  "push_latency_it_0000.mp4": {
+   "fell_at": 4.34,
+   "steps": 217,
+   "v_rmse": 1.2033129554296431,
+   "ckpt": "it_0000",
+   "env_steps": 512000
+  },
+  "push_latency_it_0001.mp4": {
+   "fell_at": 4.5,
+   "steps": 225,
+   "v_rmse": 1.1891449917049584,
+   "ckpt": "it_0001",
+   "env_steps": 1024000
+  },
+  "push_latency_it_0002.mp4": {
+   "fell_at": 4.319999999999999,
+   "steps": 216,
+   "v_rmse": 1.4702918048537406,
+   "ckpt": "it_0002",
+   "env_steps": 1536000
+  },
+  "push_latency_it_0003.mp4": {
+   "fell_at": 4.3,
+   "steps": 215,
+   "v_rmse": 1.3965555410453072,
+   "ckpt": "it_0003",
+   "env_steps": 2048000
+  },
+  "push_latency_it_0004.mp4": {
+   "fell_at": 4.319999999999999,
+   "steps": 216,
+   "v_rmse": 1.2794231892014862,
+   "ckpt": "it_0004",
+   "env_steps": 2560000
+  },
+  "push_latency_it_0005.mp4": {
+   "fell_at": 2.5,
+   "steps": 125,
+   "v_rmse": 1.8176954872574642,
+   "ckpt": "it_0005",
+   "env_steps": 3072000
+  },
+  "push_latency_it_0006.mp4": {
+   "fell_at": 4.5,
+   "steps": 225,
+   "v_rmse": 1.1925505881027367,
+   "ckpt": "it_0006",
+   "env_steps": 3584000
+  },
+  "push_latency_it_0007.mp4": {
+   "fell_at": 4.5,
+   "steps": 225,
+   "v_rmse": 1.17506548940925,
+   "ckpt": "it_0007",
+   "env_steps": 4096000
+  },
+  "push_latency_it_0008.mp4": {
+   "fell_at": 4.359999999999999,
+   "steps": 218,
+   "v_rmse": 1.2597843263770414,
+   "ckpt": "it_0008",
+   "env_steps": 4608000
+  }
+ }
+}

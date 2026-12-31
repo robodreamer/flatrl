@@ -63,7 +63,7 @@ pip install -e ".[dev]"
 
 # 4. check the install and run the tests
 python rl.py smoke                          # must print SMOKE PASS (~13-15 s on CPU here)
-pytest -q                                   # 48 passed, 42 skipped on CPU (~12 s)
+pytest -q                                   # 49 passed, 42 skipped on CPU (~12 s)
 ```
 
 If `python -m venv` fails because `ensurepip` is missing, install the matching `python3-venv` package, or create the environment with `uv venv`.
@@ -161,7 +161,7 @@ AGENTS.md          conventions and the debug loop (read first if you are an agen
 
 ## Docs
 
-[design](docs/design.md) | [playbook](docs/playbook.md) | [roadmap](docs/roadmap.md) | [measurements](docs/measurements.md) | [references](docs/references.md) | [history](docs/HISTORY.md) | [CHANGELOG](CHANGELOG.md) | [AGENTS.md](AGENTS.md)
+[docs index](docs/README.md) | [CLI](docs/cli.md) | [adding a task](docs/adding_a_task.md) | [design (historical)](docs/design.md) | [playbook](docs/playbook.md) | [roadmap](docs/roadmap.md) | [measurements](docs/measurements.md) | [references](docs/references.md) | [history](docs/HISTORY.md) | [CHANGELOG](CHANGELOG.md) | [AGENTS.md](AGENTS.md)
 
 ## Citation
 

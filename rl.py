@@ -208,18 +208,19 @@ def cmd_train(a):
     ov = split_overrides(a.set)
     tcfg = apply_overrides(task.train_cfg(), ov["task"]); tcfg.seed = a.seed; acfg = apply_overrides(algo.Cfg(), ov["algo"])
     if hasattr(task, "prepare_cfg"): tcfg = task.prepare_cfg(tcfg, ov["task"])
+    quiet = getattr(a, "quiet", False)
     if not a.predict: print("WARNING: no --predict. Write the expected outcome before the run (playbook rule).", file=sys.stderr)
     config = {"task_name": a.task, "algo_name": a.algo, "seed": a.seed, "device": dev, "task": dataclasses.asdict(tcfg), "algo": dataclasses.asdict(acfg)}
     if task is task_g1_velocity_nabla and (algo is algo_nablapo or (algo is algo_ppo and acfg.init_nablapo)):
         config["render_progress"] = not getattr(a, "no_progress", False)
     run = Run(a.root, a.name or run_name(a, a.algo), config, a.predict, REPO)
     if getattr(a, "wandb", False): run.mirror_wandb(group=a.group, job_type=a.algo)
-    print(f"run: {run.dir}")
+    if not quiet: print(f"run: {run.dir}")
     try:
         if getattr(tcfg, "preflight", False):
             run.res["preflight"] = task.preflight(tcfg, dev)
             run.save()
-            print(f"manipulation preflight PASS: {run.res['preflight']}")
+            if not quiet: print(f"manipulation preflight PASS: {run.res['preflight']}")
         if (getattr(acfg, "select_best_train", False) or getattr(acfg, "retention_drop", 0.)) and not getattr(task, "TRAIN_EVAL_ONLY", False):
             raise ValueError("select_best_train and retention_drop require a train-only periodic evaluator")
         torch.manual_seed(a.seed); env = task.make_env(tcfg, dev); expert = task.make_expert(tcfg, dev)
@@ -238,8 +239,9 @@ def cmd_train(a):
         render_progress(run, getattr(a, "no_progress", False))
         run.finish("ok", train_s=round(out["train_s"], 2), env_steps=out["env_steps"], final=out["final"], ckpt=ck, ckpt_last=out["ckpt"],
                    **({"retention_rollbacks": out["retention_rollbacks"]} if "retention_rollbacks" in out else {}))
-        if sel: print(f"selected {ck} ({sel['rule']}: {sel['score']:.3f}; last = {sel['last']})")
-        print_eval(run.res["eval"]); print(f"train_s={out['train_s']:.1f}  env_steps={out['env_steps']}  -> {run.path('results.json')}")
+        if not quiet:
+            if sel: print(f"selected {ck} ({sel['rule']}: {sel['score']:.3f}; last = {sel['last']})")
+            print_eval(run.res["eval"]); print(f"train_s={out['train_s']:.1f}  env_steps={out['env_steps']}  -> {run.path('results.json')}")
     except Exception:
         tb = traceback.format_exc(); run.finish("failed", error=tb.strip().splitlines()[-1], traceback=tb); print(tb, file=sys.stderr); sys.exit(1)
 
@@ -277,6 +279,7 @@ def cmd_diff(a):
     out = {"a": os.path.basename(a.a.rstrip("/")), "b": os.path.basename(a.b.rstrip("/")), "config_diff": cfg, "metrics": met,
            "train_s": [A["results"].get("train_s"), B["results"].get("train_s")], "prediction": [A["results"].get("prediction"), B["results"].get("prediction")]}
     if a.json: print(json.dumps(out, indent=1)); return
+    if getattr(a, "quiet", False): return
     print(f"A={out['a']}\nB={out['b']}\nconfig differences ({len(cfg)}):"); [print(f"  {k}: {v[0]} -> {v[1]}") for k, v in cfg.items()]
     print(f"{'condition':<16}{'metric':<14}{'A':>9}{'B':>9}{'B-A':>9}")
     for c, ms in met.items():
@@ -541,25 +544,25 @@ def cmd_smoke(a):
     runs = []
     for algo, extra in (("ppo", ["algo.iters=3", "algo.eval_every=1"]), ("apg", ["algo.iters=3", "algo.horizon=8", "algo.eval_every=1"]),
                         ("bc", ["algo.dart_rounds=1", "algo.dagger_rounds=1", "algo.collect_steps=16", "algo.fit_steps=20"])):
-        ns = argparse.Namespace(task="wheeled_pendulum", algo=algo, tag="smoke", seed=0, set=["task.num_envs=256", "task.sim.episode_s=2.0"] + extra, predict="smoke: runs end to end", root=tmp, name=None, eval_n=64, eval_conds="nominal,holdout_dr,train_dist")
+        ns = argparse.Namespace(task="wheeled_pendulum", algo=algo, tag="smoke", seed=0, set=["task.num_envs=256", "task.sim.episode_s=2.0"] + extra, predict="smoke: runs end to end", root=tmp, name=None, eval_n=64, eval_conds="nominal,holdout_dr,train_dist", quiet=True)
         cmd_train(ns); runs.append(os.path.join(tmp, run_name(ns, algo)))
         r = json.load(open(os.path.join(runs[-1], "results.json")))
         check(f"{algo}: results.json ok + eval + ckpt", r["status"] == "ok" and "holdout_dr" in r["eval"] and os.path.exists(os.path.join(runs[-1], "ckpt", "last.pt")))
         check(f"{algo}: metrics.jsonl has rows", sum(1 for _ in open(os.path.join(runs[-1], "metrics.jsonl"))) >= 2)
-    cmd_diff(argparse.Namespace(a=runs[0], b=runs[1], json=False))
+    cmd_diff(argparse.Namespace(a=runs[0], b=runs[1], json=False, quiet=True))
     su = task_swingup; scfg = su.train_cfg(); scfg.num_envs = 256; sx = su.make_expert(scfg, dev)
     led = su.evaluate(lambda od, env: sx.act(env.expert_state(True)), scfg, su.CONDITIONS["nominal"], n=256, device=dev)
     check("swingup expert nominal success >= 0.9", led["success"] >= 0.9, f"{led['success']:.3f}  t_up p50 {led['t_up']['p50']:.2f}s")
     ns = argparse.Namespace(task="swingup", algo="ppo", tag="smoke", seed=0, set=["task.num_envs=256", "algo.iters=2", "algo.eval_every=1"], predict="smoke: swingup trains",
-                            root=tmp, name=None, eval_n=64, eval_conds="nominal,train_dist")
+                            root=tmp, name=None, eval_n=64, eval_conds="nominal,train_dist", quiet=True)
     cmd_train(ns); r = json.load(open(os.path.join(tmp, run_name(ns, "ppo"), "results.json")))
     check("swingup ppo: results.json ok + selection logged", r["status"] == "ok" and "select" in r and r.get("err_key") == "t_up")
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"SMOKE {'PASS' if ok else 'FAIL'} in {time.time() - t0:.1f}s on {dev}"); sys.exit(0 if ok else 1)
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = p.add_subparsers(dest="verb", required=True)
+def build_parser():
+    p = argparse.ArgumentParser(prog="rl.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = p.add_subparsers(dest="verb", required=True)
     s = sp.add_parser("smoke"); s.set_defaults(f=cmd_smoke)
     s.add_argument("--task", choices=[name for name, task in TASKS.items() if hasattr(task, "preflight")])
     s = sp.add_parser("train"); s.set_defaults(f=cmd_train); s.add_argument("--task", default="wheeled_pendulum", type=task_name, choices=[*TASKS, *TASK_ALIASES], help="task name; wip is the old name of wheeled_pendulum, kept as an alias"); s.add_argument("--algo", default="ppo", choices=ALGOS)
@@ -580,6 +583,11 @@ def main():
     s.add_argument("--with", dest="with_run"); s.add_argument("--wandb", action="store_true")
     s = sp.add_parser("plot"); s.set_defaults(f=cmd_plot); s.add_argument("runs", nargs="+"); s.add_argument("--out", required=True); s.add_argument("--x", default="train_s"); s.add_argument("--title"); s.add_argument("--metrics", default="success,err_p95,violation_rate", help="3 comma-separated eval metrics")
     s = sp.add_parser("export"); s.set_defaults(f=cmd_export); s.add_argument("--web", required=True); s.add_argument("--runs", required=True)
+    return p
+
+
+def main():
+    p = build_parser()
     a = p.parse_args()
     if a.verb == "eval" and not (a.run or a.expert): p.error("eval needs --run RUN or --expert")
     if a.verb == "train" and a.seeds:

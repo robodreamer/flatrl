@@ -96,6 +96,26 @@ def test_old_task_name_wip_alias_still_resolves():
         assert rl.TASKS[rl.task_name(cfg.get("task_name", "wheeled_pendulum"))] is rl.task_wheeled_pendulum
 
 
+def test_cli_reference_matches_argparse():
+    import rl
+    repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    text = open(os.path.join(repo, "docs", "cli.md"), encoding="utf-8").read()
+    parser = rl.build_parser()
+    verbs = []
+    for action in parser._actions:
+        if isinstance(getattr(action, "choices", None), dict):
+            verbs = list(action.choices)
+            parsers = action.choices
+            break
+    assert verbs, "argparse subcommands missing"
+    for verb in verbs:
+        assert f"python rl.py {verb}" in text, verb
+        for opt in parsers[verb]._actions:
+            for flag in opt.option_strings:
+                if flag.startswith("--") and flag != "--help":
+                    assert flag in text, f"{verb} {flag} missing from docs/cli.md"
+
+
 if __name__ == "__main__":
     import time
     for k, f in list(globals().items()):

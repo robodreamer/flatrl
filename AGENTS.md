@@ -11,7 +11,7 @@ Read this first. It is written for a coding agent that edits, trains and debugs 
 - Do not promote toy results to defaults. Defaults change only with a ledger comparison against the fixed baseline (`rl.py eval --expert`) on all conditions, and a note in CHANGELOG.
 
 ## The debug loop (use exactly this order)
-1. `python rl.py smoke` (~13-15 s on CPU). Must print SMOKE PASS before and after every edit. `pytest -q` (or `python tests/test_flatrl.py`) for the unit tests (48 passed, 42 skipped on CPU without GPU assets).
+1. `python rl.py smoke` (~13-15 s on CPU). Must print SMOKE PASS before and after every edit. `pytest -q` (or `python tests/test_flatrl.py`) for the unit tests (49 passed, 42 skipped on CPU without GPU assets).
 2. Write the prediction first: `--predict "what I expect, with numbers, and why"` (it is stored in results.json and shown by `ls`/`diff`).
 3. `python rl.py train ... --tag <short>`. Read `results.json` (status, train_s, eval summary) and tail `metrics.jsonl`. A crashed run has `status: failed` with `error` and `traceback` in results.json.
 4. Read the **ledger**, not the mean return: `eval/ledger.json` has per condition: success, violation_rate, p50/p95/worst of v_rmse, peak torque, saturation fraction, max command step, per-term reward means, per-stage action stats (request/clipped/filtered/delivered/applied) and the worst episode's sampled parameters.

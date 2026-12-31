@@ -4,7 +4,7 @@ Everything below is built **on** flatrl's structure (one task file, one algo fil
 
 ## v0.2: harder toy, 5 seeds, tail ledger, checkpoint selection (done in 0.2.0, see CHANGELOG; open rows move to v0.3)
 
-Done: `task_swingup.py` + `expert_swingup.py` (swing-up with sparse reward; init effect measured over 5 seeds), `train --seeds`, `ls --group`, late-window checkpoint selection, complete tail ledger. Open for v0.3: supervisor (expert fallback with hysteresis, minimum hold, settle window, authority ramp) on the swing-up, where residual and fine-tune seeds lose the nominal swing-up; stale-action eval; stiction/backlash state; DR width sweep; collapse-rate study with >= 6 seeds.
+Done: `task_swingup.py` + `expert_swingup.py` (swing-up with sparse reward; init effect measured over 5 seeds), `train --seeds`, `ls --group`, late-window checkpoint selection, complete tail ledger. Opt-in `supervisor.py` exists and is off by default. Open: measure the supervisor on swing-up residual seeds that lose the nominal swing-up; stale-action eval; stiction/backlash state; DR width sweep; collapse-rate study with >= 6 seeds.
 
 | Item | Where | Done when |
 |---|---|---|
@@ -13,7 +13,7 @@ Done: `task_swingup.py` + `expert_swingup.py` (swing-up with sparse reward; init
 | Port BC/DART/DAgger and PPO critic warm-up | `algo_bc.py`, flags in `algo_ppo.py` | **Ported in 0.1.2** (seed 0: BC within 0.012 of the expert on every condition, matching the internal prototype). Multi-seed table still open |
 | Tail ledger extensions: per-episode DR ledger and one-at-a-time width sweep | `task_wheeled_pendulum2.py` `evaluate` | Dominant uncertainty identified per condition |
 | Checkpoint selection and a lasting imitation anchor (2 of 6 prototype PPO fine-tunes collapsed late) | `algo_ppo.py`: save `ckpt/it_*.pt` every K iterations, `best.pt` by late-window minimum of holdout success; ablate BC floor vs annealed to 0, lr cap 3e-4 vs 1e-3 | Collapse rate over >= 6 seeds per variant |
-| Stale-action eval, supervisor (hysteresis, hold, settle, ramp, state alignment), stiction/backlash state | task file sections | Playbook rows in docs/playbook.md flip to Implemented |
+| Stale-action eval, measured supervisor use on swing-up, stiction/backlash state | task file sections + opt-in `supervisor.py` | Playbook rows in docs/playbook.md flip to Implemented |
 | Time budget for fair comparisons | `algo.budget_s` (exists) | All comparisons quoted at equal train_s |
 
 ## Stage 3: mjlab physics, without its managers

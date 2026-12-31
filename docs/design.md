@@ -1,5 +1,7 @@
 # flatrl design note (v0.1, 14 Dec 2026)
 
+> **Historical.** This is the v0.1 design note. Later work added swing-up, GPU tasks, `supervisor.py`, and `actuator_realism.py`. For current commands and layout, use the README, [docs/README.md](README.md), [cli.md](cli.md), and AGENTS.md.
+
 Status: foundation for all following RL work. flatrl began as an internal prototype (see section 9) and encodes the playbook rules in docs/playbook.md.
 
 ## 0. Summary
@@ -38,7 +40,7 @@ flatrl/
   docs/results/      small result summaries quoted in docs
 ```
 
-Planned additions (each is a new file, never a new layer): `task_wheeled_pendulum2.py` (v0.2), `algo_bc.py` (BC/DART/DAgger port), `task_wheeled_pendulum_mj.py` (MuJoCo-Warp pendulum, stage 3), `task_biped.py`, later `supervisor.py` (only when a second task needs it).
+Planned additions at the time of this note (each is a new file, never a new layer): `task_wheeled_pendulum2.py` (v0.2), `algo_bc.py` (BC/DART/DAgger port), `task_wheeled_pendulum_mj.py` (MuJoCo-Warp pendulum, stage 3), `task_biped.py`. `supervisor.py` later landed as an opt-in helper, off by default.
 
 ## 4. Architectural design choices
 
@@ -90,7 +92,7 @@ Each entry: **Decision**, **Why** (few flat files = F, references = R, agent ite
 - **Decision:** staged action chain (request -> clip -> rate limit -> latency -> torque-speed envelope -> applied) is code in `WheeledPendulum.step` and returned as `info["stages"]`; `StageLog` (common) accumulates mean/max/saturation per stage; DR is **named sets** (`DRS["none"|"train"|"holdout"]`, calibration set planned) with each parameter a named per-episode field in `self.par`; the eval ledger reports p50/p95/worst, violation rate, saturation and the worst episode's sampled parameters; `--predict` is stored with the run (warning if absent); a fixed expert baseline run is produced by the same code and seeds.
 - **Why:** the playbook's rules ("policy output is a request", "judge by tails", "DR as hypothesis", "identify, freeze, validate, randomize") are only followed if they are cheaper than skipping them. Here they are default outputs of `eval`.
 - **Rejected:** a separate "safety/robustness" package (a shared layer again); logging only in W&B.
-- **Cost / risk:** the chain parameters and thresholds are toy values (`V_RMSE_LIMIT` = 0.6 m/s was set from the expert's nominal p95, so "violation" means worse than the expert's tail, not a spec); the torque-speed envelope is a linear stand-in, not a calibrated whole-body robot actuator model (needs identification first); the supervisor, stale-action eval, stiction/backlash state and calibration set are **not built yet** (docs/playbook.md lists status).
+- **Cost / risk:** the chain parameters and thresholds are toy values (`V_RMSE_LIMIT` = 0.6 m/s was set from the expert's nominal p95, so "violation" means worse than the expert's tail, not a spec); the torque-speed envelope is a linear stand-in, not a calibrated whole-body robot actuator model (needs identification first); `supervisor.py` is now an opt-in helper (off by default); stale-action eval, stiction/backlash state and the calibration set are still open (docs/playbook.md lists status).
 
 ### 4.9 Scaling to later whole-body tasks without becoming a manager framework again
 - **Decision:** growth rules, enforced by review and tests: (1) new robot or task = new copy of a task file (`task_biped.py`) with its own sections; (2) shared code only after three tasks need it, capped by the common.py budget; (3) a robot's actuator/chain definition lives in the task file as a dataclass; (4) the expert (WBC/MPC) sits behind the 3-method contract in its own `expert_*.py`; (5) no new directories for layers; subfolders only for assets (MJCF, meshes) and docs; (6) a task file passing ~800 lines splits into siblings, not packages; (7) robot-specific sensing limits (for example no joint torque sensing) are encoded in what the task exposes: the obs list contains no joint torque, and the critic-only privileged block may hold sim torques.

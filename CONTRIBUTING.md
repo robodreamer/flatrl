@@ -17,6 +17,8 @@ pytest -q
 ruff check .
 ```
 
+Optional: `pip install pre-commit && pre-commit install` to run ruff before each commit.
+
 Full install notes, including GPU tasks, are in the [README](README.md). Agents should also read [AGENTS.md](AGENTS.md).
 
 ## Workflow

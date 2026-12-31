@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- CI and packaging: Python 3.10/3.11/3.12 matrix, MuJoCo installed for CPU tests, Actions remain SHA-pinned with read-only permissions, ruff pre-commit, Dependabot for GitHub Actions, Matplotlib DejaVu font fallback in `tools/render_progress.py`, and a verified `warp` extra (`mujoco`, `mujoco-warp`, `warp-lang`).
 - Community files: CONTRIBUTING.md, Contributor Covenant CODE_OF_CONDUCT.md, SECURITY.md, bug-report and feature-request issue forms, an updated PR template, and third-party notes. The commit-identity check now enforces the owner email on pushes to `main` and on the owner's own pull requests, so outside contributor PRs are not rejected for using a different email.
 - README rewritten for the first public prerelease: feature list, task table, hero figure from the stored v0.2 curves, measured smoke timing and test counts, a verified short CPU training path, G1/Panda asset and MuJoCo Warp setup, Citation, and Acknowledgments.
 

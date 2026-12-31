@@ -102,7 +102,7 @@ The eight GPU tasks need a CUDA GPU, MuJoCo, and MuJoCo Warp. Model files are **
 ```bash
 # CUDA PyTorch first (see pytorch.org), then:
 pip install -e ".[dev]"
-pip install mujoco mujoco-warp warp-lang
+pip install -e ".[warp]"                    # mujoco, mujoco-warp, warp-lang
 
 # public MJCF sources: MuJoCo Menagerie
 git clone https://github.com/google-deepmind/mujoco_menagerie.git

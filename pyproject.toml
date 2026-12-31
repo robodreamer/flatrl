@@ -24,6 +24,7 @@ classifiers = [
 dev = ["pytest", "ruff"]
 nabla = ["nablaengine[torch]>=1.0.5"]   # g1_velocity_nabla + algo nablapo: differentiable NablaEngine physics (needs a CUDA 12.x nvcc once)
 viewer = ["wandb", "mujoco", "imageio", "imageio-ffmpeg", "onnx", "onnxruntime", "pillow"]   # W&B mirror, MuJoCo videos, ONNX export
+warp = ["mujoco", "mujoco-warp", "warp-lang"]   # GPU MuJoCo Warp tasks; needs a CUDA device at runtime
 
 [project.urls]
 Repository = "https://github.com/robodreamer/flatrl"

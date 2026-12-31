@@ -23,8 +23,22 @@ WIDTH, HEIGHT = 1260, 878
 TILE_W, SCENE_H = 400, 270
 BG, CARD = "#101922", "#1b2935"
 WHITE, MUTED, TEAL, CORAL = "#f3f7fa", "#b6c7d4", "#79e4d2", "#ffb098"
-FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 TILE_H = 368
+
+
+def font_dir():
+    """Prefer Matplotlib's bundled DejaVu fonts so rendering does not depend on a system font path."""
+    candidates = []
+    try:
+        import matplotlib
+        candidates.append(Path(matplotlib.get_data_path()) / "fonts" / "ttf")
+    except Exception:
+        pass
+    candidates.append(Path("/usr/share/fonts/truetype/dejavu"))
+    for path in candidates:
+        if (path / "DejaVuSans.ttf").is_file():
+            return path
+    return candidates[0] if candidates else Path(".")
 
 
 def tile_origin(i):
@@ -76,11 +90,12 @@ def render_frames(model, traces, metrics, iterations, title):
     import mujoco as mj
     from PIL import Image, ImageDraw, ImageFont
 
+    fonts = font_dir()
     try:
-        title_font = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
-        heading = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 21)
-        label_font = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 17)
-        mono = ImageFont.truetype(str(FONT_DIR / "DejaVuSansMono.ttf"), 16)
+        title_font = ImageFont.truetype(str(fonts / "DejaVuSans-Bold.ttf"), 30)
+        heading = ImageFont.truetype(str(fonts / "DejaVuSans-Bold.ttf"), 21)
+        label_font = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 17)
+        mono = ImageFont.truetype(str(fonts / "DejaVuSansMono.ttf"), 16)
     except OSError:
         title_font = heading = label_font = mono = ImageFont.load_default()
 

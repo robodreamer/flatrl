@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """flatrl CLI: the single entry point for humans and agents.
 
-  python rl.py smoke                                              # ~10-20 s end-to-end check; run after every edit
+  python rl.py smoke                                              # ~13-15 s CPU end-to-end check; run after every edit
   python rl.py train --task wheeled_pendulum --algo ppo --tag try1 --predict "what I expect and why" [--set task.rew.vel=2 --set algo.lr=3e-4]
   python rl.py eval  --run RUN | --expert                         # tail ledger over all conditions, same seeds for everyone
   python rl.py diff  RUN_A RUN_B [--json]                         # config diff + metrics on shared axes

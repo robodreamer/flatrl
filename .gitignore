@@ -9,7 +9,6 @@ __pycache__/
 runs/
 experiments/
 .pytest_cache/
-tools/
 
 # uv lockfile is not committed (torch wheels are platform specific)
 uv.lock

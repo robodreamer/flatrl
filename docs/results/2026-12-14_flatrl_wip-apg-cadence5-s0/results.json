@@ -7,7 +7,7 @@
   "sha": null,
   "dirty": null
  },
- "prediction": "parity with mbc2rl v0.1: first eval >=0.90 at ~4 s train time (3 seeds: 4.2 +- 0.1 s)",
+ "prediction": "parity with the internal prototype: first eval >=0.90 at ~4 s train time (3 seeds: 4.2 +- 0.1 s)",
  "config_path": "config.json",
  "task_name": "wip",
  "algo_name": "apg",

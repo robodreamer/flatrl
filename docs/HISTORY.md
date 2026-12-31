@@ -1,9 +1,8 @@
-# History: mbc2rl v0.1 lineage and results (14 Dec 2026)
+# History: internal prototype lineage and results (14 Dec 2026)
 
-flatrl descends from **mbc2rl** (model-based controller -> RL policy), the first end-to-end toy pipeline. mbc2rl is frozen (tag `v0.1-final`); this file preserves its results so flatrl ports can be checked against them.
+flatrl began as an internal prototype (model-based controller -> RL policy), the first end-to-end toy pipeline. This file preserves those results so later ports can be checked against them.
 
 ## Lineage
-- `rl_pipeline` (first scratch location) -> moved into the workspace as `projects/mbc2rl` (commits `31ae346` "mbc2rl v0.1: expert interface, BC/DART/DAgger, PPO variants, fast PPO, APG, eval harness", `572aaee` "speed bench, summaries, plots" on the author's RTX laptop).
 - Pipeline: LQR expert -> BC (naive / DART noise) -> DAgger (6 rounds) -> PPO fine-tune (safeguarded: critic warm-up, small initial std, BC term annealed to 0, adaptive KL; naive; residual-over-expert; from scratch). Asymmetric actor-critic, DR (mass, CoM, motor, friction, 0-2 steps latency, noise, pushes), 6 eval conditions + 4 sweeps.
 - Task: planar wheeled inverted pendulum, 50 Hz control, velocity tracking. Eval success = no fall in 10 s, 2,048 episodes per condition.
 
@@ -22,7 +21,7 @@ flatrl descends from **mbc2rl** (model-based controller -> RL policy), the first
 
 Findings: distillation only copies the expert (DART/DAgger do not separate from naive BC on a smooth linear expert); RL buys robustness the expert lacks (latency, pushes) at the cost of OOD-init coverage; **the toy is too easy to show whether expert initialization matters** (scratch matched the fine-tunes); every policy and the expert are at 0.00 at 4 steps of latency (outside the 0-2 step training range).
 
-## Speed benchmark (3 seeds per config, RTX laptop, training clock only, score = train distribution, 1,024 episodes)
+## Speed benchmark (3 seeds per config, one GPU workstation, training clock only, score = train distribution, 1,024 episodes)
 
 | Config | s to 0.90 | s to 0.95 | Env steps to 0.90 (M) | M steps/s | Final success |
 |---|---|---|---|---|---|
@@ -39,7 +38,7 @@ Findings: distillation only copies the expert (DART/DAgger do not separate from 
 - Analytic policy gradients reach 0.90 about 3x faster than plain PPO and 7x faster than the fast PPO.
 
 ## Tail-risk findings carried into flatrl
-- APG policies are **weaker in the tails**: parameter-shift success 0.36 vs 0.81 for fine-tuned PPO (mbc2rl speed-suite).
+- APG policies are **weaker in the tails**: parameter-shift success 0.36 vs 0.81 for fine-tuned PPO (prototype speed suite).
 - **2 of 6 PPO fine-tunes collapsed late** (e.g. one fast-PPO fine-tune that had reached 0.99 ended at 0.60) -> v0.2: checkpoint selection and a lasting imitation anchor.
 - Generalization beyond the DR latency range is uneven (0.00 to 1.00 at 3 steps of latency) and unexplained.
 
@@ -48,9 +47,9 @@ Findings: distillation only copies the expert (DART/DAgger do not separate from 
 | Run (folder under the runs dir) | Prediction | Outcome |
 |---|---|---|
 | `2026-12-14_flatrl_wip-expert-baseline` | fixed LQR baseline | train_dist 0.685, holdout_dr 0.220, param_shift 0.320, latency_40ms 0.619 |
-| `2026-12-14_flatrl_wip-apg-first` (300 its) | >= 0.85 train_dist in < 10 s as in mbc2rl; holdout worse than train; tails (p95 v_rmse) worse than PPO | **Right:** 0.938 at the first eval (6.8 s); holdout 0.417 vs train 0.951. **Wrong:** p95 v_rmse on train_dist was slightly *better* than PPO (0.691 vs 0.701) though success under shift was worse (param_shift 0.401 vs 0.710; holdout_dr 0.417 vs 0.599) |
+| `2026-12-14_flatrl_wip-apg-first` (300 its) | >= 0.85 train_dist in < 10 s as in the prototype; holdout worse than train; tails (p95 v_rmse) worse than PPO | **Right:** 0.938 at the first eval (6.8 s); holdout 0.417 vs train 0.951. **Wrong:** p95 v_rmse on train_dist was slightly *better* than PPO (0.691 vs 0.701) though success under shift was worse (param_shift 0.401 vs 0.710; holdout_dr 0.417 vs 0.599) |
 | `2026-12-14_flatrl_wip-ppo-first` (300 its) | >= 0.85 within 300 its but needs > 30 s train time; holdout tails comparable to or better than APG | **Wrong on time:** train_s 18.2, 0.987 train_dist, first >= 0.90 at 9.3 s. **Right:** holdout_dr success 0.599 > 0.417 (single seed) |
-| `2026-12-14_flatrl_wip-apg-cadence5-s0/s1` | parity with mbc2rl: first >= 0.90 near 4 s | 4.25 s and 4.45 s |
+| `2026-12-14_flatrl_wip-apg-cadence5-s0/s1` | parity with the prototype: first >= 0.90 near 4 s | 4.25 s and 4.45 s |
 
 Small result files for these runs are in `docs/results/`; checkpoints are not stored in this repo.
 
@@ -131,6 +130,6 @@ The holdout column is the honest test (selection never sees it): selection helpe
 Videos (same scripted start, latency and push sequence for both lanes): `swingup_latency` and `swingup_shift` for residual seed 3 and fine-tune seed 1 side by side with the expert. In these single scripted episodes every controller swings up and holds, so they do not show the eval failure rate; the visible difference is effort: under latency the expert holds by chattering at the torque limit (applied +-1.00) while the policies hold with small torques (|a| < 0.2), matching the saturation tails (train_dist sat p95: expert 0.54, residual 0.57, fine-tune 0.25). Curves: `docs/results/v0.2/curves_*_5seeds.png` (the fine-tune mean falls after its peak, which is what checkpoint selection catches).
 
 ## Where things are
-- Code: mbc2rl (frozen at tag `v0.1-final`, separate repository) and this repo (flatrl).
-- Experiments (on the author's RTX laptop, not in this repo): `2026-12-14_mbc2rl_toy-v0.1-seed0` (results.json 488 KB, DAgger and RL checkpoints), `..._toy-v0.1-seed1-partial`, `..._seed2-partial`, `2026-12-14_mbc2rl_speed-bench` (per-run json with curves, driver.log, speed_summary.json, time_to_target.png), `2026-12-14_mbc2rl_speed-smoketest`. Only `speed_summary.json` is copied into this repo (`docs/results/mbc2rl-v0.1/`).
-- Playbook lessons: see `docs/playbook.md`.
+- Code: this repo (flatrl). The earlier internal prototype is not published here.
+- Prototype speed summary: `docs/results/prototype-v0.1/speed_summary.json`. Checkpoints from those runs are not stored in this repo.
+- Playbook rules: see `docs/playbook.md`.

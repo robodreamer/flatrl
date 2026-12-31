@@ -1,11 +1,11 @@
-# Measurements: old layout (mbc2rl) vs flatrl
+# Measurements: old layout (internal prototype) vs flatrl
 
-Date 14 Dec 2026, RTX laptop (RTX PRO 5000 Blackwell Laptop, GPU 0% utilization at start), project venv (torch cu128). Scratch copies of the old and new layouts with a baseline git commit each, so `git diff --numstat` and `git diff -U0 | grep -c '^@@'` count real edits. Timings are wall clock of one run each (n = 1). Scripted edits, not an agent trial.
+Date 14 Dec 2026, one GPU workstation (GPU 0% utilization at start), project venv (torch cu128). Scratch copies of the old and new layouts with a baseline git commit each, so `git diff --numstat` and `git diff -U0 | grep -c '^@@'` count real edits. Timings are wall clock of one run each (n = 1). Scripted edits, not an agent trial.
 
 ## Edit effort
 
 **Task 1: add a reward term** `spd = -0.02 * xd^2` (penalize speed).
-- old: `rlpipe/envs/wip.py` and `rlpipe/envs/wip_fast.py` each define the reward (the slow env and the differentiable env). 2 files, 2 hunks, +2/-2 lines.
+- old: the prototype env files each define the reward (the slow env and the differentiable env). 2 files, 2 hunks, +2/-2 lines.
 - new: `task_wheeled_pendulum.py`: weight field in `Rew` + one term in `WheeledPendulum._reward`. 1 file, 2 hunks, +2/-2 lines. The term automatically appears in the ledger's per-term means and the total reward.
 
 **Task 2: add a DR parameter** `iw` (wheel inertia scale 0.5-2.0 in training), with an eval pin.
@@ -15,7 +15,7 @@ Date 14 Dec 2026, RTX laptop (RTX PRO 5000 Blackwell Laptop, GPU 0% utilization 
 
 ## Reading load
 - Env + reward + DR + eval: old 402 lines over 3 files (`wip.py` 187, `wip_fast.py` 161, `evaluate.py` 54), plus `envs/base.py` (19) for the contract. New: `task_wheeled_pendulum.py` 266 lines, 1 file (contains the ledger and conditions as well).
-- Everything for a train+eval run: old 20 python files / 1,185 lines (`rlpipe/` + `scripts/`); new 7 files / 888 lines (CLI 180, common 113, task 266, expert 58, PPO 100, APG 65, tests 64, plus 42-line AGENTS.md).
+- Everything for a train+eval run: old 20 python files / 1,185 lines (prototype package + scripts); new 7 files / 888 lines (CLI 180, common 113, task 266, expert 58, PPO 100, APG 65, tests 64, plus 42-line AGENTS.md).
 - For scale (counted, not edited): in mjlab the G1 velocity task is 11 files / 2,001 lines (`tasks/velocity/*`) over 3,595 lines of `managers/` + `envs/manager_based_rl_env.py`.
 
 ## Smoke / checks
@@ -34,8 +34,8 @@ First version of the new smoke took 24-36 s (full 500-step episodes and 8 condit
 
 ## Parity of the port (so numbers are comparable)
 - LQR expert, 2,048 episodes, seed differs between codebases (new eval seed 123 uses a private generator): success nominal 1.000 / 1.000, param_shift 0.320 / 0.318, latency_40ms 0.619 / 0.625, pushes_40_80N 0.952 / 0.958, ood_init 0.950 / 0.950, train_dist 0.685 / 0.708 (new / old). Largest gap 0.023 on train_dist (about 2 standard errors; the latency sampling and RNG stream differ).
-- APG scratch, first eval at or above 0.90 on train_dist: 4.25 s (3.15 M steps) seed 0, 4.45 s (3.15 M) seed 1 vs mbc2rl 4.2 +- 0.1 s (3.1 M); throughput 0.73 / 0.72 M steps/s vs 0.77 M. Evaluated every 5 iterations on 1,024 episodes.
-- PPO (new, from scratch, 4,096 x 16 steps, 300 its): first eval >= 0.90 at 9.3 s (eval every 25 its, so coarse), final 0.987, 1.08 M steps/s. Not a like-for-like of mbc2rl's PPO baseline (12.7 +- 2.5 s to 0.90).
+- APG scratch, first eval at or above 0.90 on train_dist: 4.25 s (3.15 M steps) seed 0, 4.45 s (3.15 M) seed 1 vs the prototype 4.2 +- 0.1 s (3.1 M); throughput 0.73 / 0.72 M steps/s vs 0.77 M. Evaluated every 5 iterations on 1,024 episodes.
+- PPO (new, from scratch, 4,096 x 16 steps, 300 its): first eval >= 0.90 at 9.3 s (eval every 25 its, so coarse), final 0.987, 1.08 M steps/s. Not a like-for-like of the prototype PPO baseline (12.7 +- 2.5 s to 0.90).
 
 ## What was not measured
 Agent token use, number of tool calls, error rate, time-to-first-correct-edit for an LLM agent in each layout. Those need a controlled agent trial (open decision 6 in design.md).

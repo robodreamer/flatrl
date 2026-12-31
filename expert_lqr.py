@@ -1,4 +1,4 @@
-"""LQR expert on the discrete linearization of the nominal control-step map (ported from mbc2rl, unchanged maths).
+"""LQR expert on the discrete linearization of the nominal control-step map (ported from the internal prototype, unchanged maths).
 Expert contract: act(z) -> normalized action in [-1, 1]; cost(z, a) and value(z) optional. z = task.expert_state(...).
 Swap in MPC / a whole-body QP by writing another file with the same three methods."""
 import numpy as np

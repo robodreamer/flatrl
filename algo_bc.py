@@ -1,10 +1,10 @@
-"""ALGORITHM: distillation of the expert into a deployable policy, one file (ported from mbc2rl distill.py): BC with DART noise, then DAgger.
+"""ALGORITHM: distillation of the expert into a deployable policy, one file (ported from the internal prototype): BC with DART noise, then DAgger.
 Labels always come from the expert on the TRUE state (privileged labelling); the student sees only noisy, delayed, history observations,
 so the result is already deployable. Rounds: dart_rounds of expert rollouts with Gaussian noise on the executed action (DART), then
 dagger_rounds where each env runs the expert with prob beta (decaying) else the student. Data is aggregated; the actor is refit each round.
 The actor has the same layout as algo_ppo's actor, so 'algo_ppo --set algo.init_from=<run>/ckpt/last.pt' fine-tunes it.
 Same contract as algo_ppo.py. Checkpoints: ckpt/it_XXXX.pt after every round + ckpt/last.pt. 'env_steps' counts collected samples.
-Expectation from mbc2rl v0.1: on the smooth LQR expert, BC / DART / DAgger all copy the expert (within ~0.03 success), no robustness gain.
+Expectation from the internal prototype: on the smooth LQR expert, BC / DART / DAgger all copy the expert (within ~0.03 success), no robustness gain.
 """
 import time
 from dataclasses import asdict, dataclass

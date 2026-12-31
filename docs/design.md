@@ -1,6 +1,6 @@
 # flatrl design note (v0.1, 14 Dec 2026)
 
-Status: foundation for all following RL work. Builds on mbc2rl v0.1 (frozen, see section 9) and the author's playbook rules.
+Status: foundation for all following RL work. flatrl began as an internal prototype (see section 9) and encodes the playbook rules in docs/playbook.md.
 
 ## 0. Summary
 
@@ -38,7 +38,7 @@ flatrl/
   docs/results/      small result summaries quoted in docs
 ```
 
-Planned additions (each is a new file, never a new layer): `task_wheeled_pendulum2.py` (v0.2), `algo_bc.py` (BC/DART/DAgger port), `task_wheeled_pendulum_mj.py` (MuJoCo-Warp pendulum, stage 3), `task_wheelbase.py`, `task_biped.py`, later `supervisor.py` (only when a second task needs it).
+Planned additions (each is a new file, never a new layer): `task_wheeled_pendulum2.py` (v0.2), `algo_bc.py` (BC/DART/DAgger port), `task_wheeled_pendulum_mj.py` (MuJoCo-Warp pendulum, stage 3), `task_biped.py`, later `supervisor.py` (only when a second task needs it).
 
 ## 4. Architectural design choices
 
@@ -46,7 +46,7 @@ Each entry: **Decision**, **Why** (few flat files = F, references = R, agent ite
 
 ### 4.1 Single-file tasks, not managers
 - **Decision:** a task is one `task_<name>.py` holding config dataclasses, DR sets, physics, action chain, observations, reward terms, eval conditions and the eval ledger. Sections are marked `# ===` so `grep -n "# ==="` is the table of contents.
-- **Why:** F: manager configs suit hand-written code but are too spread out for agentic coding; they can be kept in very few files. R: in mjlab the G1 velocity task spans 11 files / 2,001 lines on top of 3.6k lines of managers and env; the same stack in Isaac Lab is bigger; mujoco_playground makes "a task/robot pair = one task.py"; Isaac Lab's own direct workflow is one class per task. S: measured here: adding a reward term or DR parameter is one file (section 10); the agent reads 266 lines instead of ~400 lines over 3 files (mbc2rl) or 2,000+ (mjlab).
+- **Why:** F: manager configs suit hand-written code but are too spread out for agentic coding; they can be kept in very few files. R: in mjlab the G1 velocity task spans 11 files / 2,001 lines on top of 3.6k lines of managers and env; the same stack in Isaac Lab is bigger; mujoco_playground makes "a task/robot pair = one task.py"; Isaac Lab's own direct workflow is one class per task. S: measured here: adding a reward term or DR parameter is one file (section 10); the agent reads 266 lines instead of ~400 lines over 3 files (internal prototype) or 2,000+ (mjlab).
 - **Rejected:** keeping the manager pattern with better docs (the cost is structural: a term's definition, weight, observation use and logging live in different files); a shared base-class hierarchy (inheritance hides which line runs).
 - **Cost / risk:** duplication across tasks (a physics fix must be applied to each copy; mitigated by tests that run on every task file and by keeping tasks few); manager features (curriculum, command, event scheduling, recorders) are re-implemented as plain code in each task; a task file will grow (rule: split only when it passes ~800 lines, into task_<name>_<part>.py siblings, never a subpackage).
 
@@ -72,7 +72,7 @@ Each entry: **Decision**, **Why** (few flat files = F, references = R, agent ite
 - **Decision:** the only contract between task and algorithm is the VecEnv surface documented at the top of `task_wheeled_pendulum.py` (`num_envs, obs_dim, priv_dim, act_dim, device, reset, step, expert_state, obs, detach`, info keys `fall, timeout, stages, terms, rew_dense, fall_soft`). A task file chooses its own physics: torch equations now; later MuJoCo Warp through mjlab's `Simulation`, `Entity`, `Scene`, actuator classes (`mjlab.sim`, `mjlab.entity`, `mjlab.scene`, `mjlab.actuator`), constructed directly as mjlab's own tests do, **without** `ManagerBasedRlEnv` and `managers/`.
 - **Why:** R: mjlab is Apache-2.0, MuJoCo Warp, GPU-batched, with real DC/PD/learned actuator classes and DR hooks that we want for harmonic-drive actuator models; its manager layer (3.0k lines + 0.6k env) is what we do not want. S: algorithms never change when the backend does; the toy stays as the regression oracle (stage-3 gate: the MuJoCo pendulum reproduces the toy ledger within noise).
 - **Rejected:** adopting mjlab wholesale (managers return); building our own physics (no); Genesis/ManiSkill3 (contact fidelity / whole-body fit, per earlier review).
-- **Cost / risk:** **unverified**: that `Simulation` + `Entity` + `Scene` compose cleanly outside the manager env for a wheeled base with our reset/DR logic (their tests suggest yes). mjlab needs NVIDIA driver 580+ (the RTX laptop has 595.112.07) and its API may change between releases (pin a commit). Writing reset, DR application and graph-capture-safe in-place updates by hand is our job; mjlab's `Simulation` docstring warns that replaced arrays need `create_graph()`.
+- **Cost / risk:** **unverified**: that `Simulation` + `Entity` + `Scene` compose cleanly outside the manager env for a wheeled base with our reset/DR logic (their tests suggest yes). mjlab needs a recent NVIDIA driver and its API may change between releases (pin a commit). Writing reset, DR application and graph-capture-safe in-place updates by hand is our job; mjlab's `Simulation` docstring warns that replaced arrays need `create_graph()`.
 
 ### 4.6 Run artifact schema and CLI verbs
 - **Decision:** every run folder has `config.json` (resolved, nested task/algo), `prediction.md`, `metrics.jsonl` (append-only; one row per eval step: step, wall t, train_s, env_steps, success per headline condition, algo stats), `results.json` (schema 1: name, status running/ok/failed, git sha + dirty, seed, device, prediction, train_s, env_steps, final, eval summary per condition, ckpt path, error + traceback if failed), `eval/ledger.json` (full tail ledger), `ckpt/`, `render/`. Verbs: `smoke`, `train`, `eval` (`--run` or `--expert`), `diff` (`--json`), `ls` (`--json`), `render`. Planned: `export`, seed groups, `watch`.
@@ -92,11 +92,11 @@ Each entry: **Decision**, **Why** (few flat files = F, references = R, agent ite
 - **Rejected:** a separate "safety/robustness" package (a shared layer again); logging only in W&B.
 - **Cost / risk:** the chain parameters and thresholds are toy values (`V_RMSE_LIMIT` = 0.6 m/s was set from the expert's nominal p95, so "violation" means worse than the expert's tail, not a spec); the torque-speed envelope is a linear stand-in, not a calibrated whole-body robot actuator model (needs identification first); the supervisor, stale-action eval, stiction/backlash state and calibration set are **not built yet** (docs/playbook.md lists status).
 
-### 4.9 Scaling to wheelbase and biped robots without becoming a manager framework again
-- **Decision:** growth rules, enforced by review and tests: (1) new robot or task = new copy of a task file (`task_wheelbase.py`, `task_biped.py`) with its own sections; (2) shared code only after three tasks need it, capped by the common.py budget; (3) a robot's actuator/chain definition lives in the task file as a dataclass, mirrored for hardware by a `real` block (mujoco_playground's lesson: the real robot is the source of truth for joint order; sim depends on real); (4) the expert (WBC/MPC) sits behind the 3-method contract in its own `expert_*.py`; (5) no new directories for layers; subfolders only for assets (MJCF, meshes) and docs; (6) a task file passing ~800 lines splits into siblings, not packages; (7) robot-specific sensing limits (for example no joint torque sensing, wrist F/T only) are encoded in what the task exposes: the obs list contains no joint torque, the critic-only privileged block may hold sim torques, and the ledger tracks wrist-force terms.
+### 4.9 Scaling to later whole-body tasks without becoming a manager framework again
+- **Decision:** growth rules, enforced by review and tests: (1) new robot or task = new copy of a task file (`task_biped.py`) with its own sections; (2) shared code only after three tasks need it, capped by the common.py budget; (3) a robot's actuator/chain definition lives in the task file as a dataclass; (4) the expert (WBC/MPC) sits behind the 3-method contract in its own `expert_*.py`; (5) no new directories for layers; subfolders only for assets (MJCF, meshes) and docs; (6) a task file passing ~800 lines splits into siblings, not packages; (7) robot-specific sensing limits (for example no joint torque sensing) are encoded in what the task exposes: the obs list contains no joint torque, and the critic-only privileged block may hold sim torques.
 - **Why:** this is where manager frameworks came from (each new robot adds a cfg subclass, then a registry, then a manager). The rules make the same temptation visible.
 - **Rejected:** a "robot zoo" package with inheritance; a plugin system.
-- **Cost / risk:** whole-body tasks (30+ DoF, terrain, contacts, curriculum) may not fit in 800 lines per file; if so we split by concern *inside one directory per task* (`tasks/wheelbase/{env,reward,dr}.py`) as the explicit, documented exception, still without managers. Decision point at stage 4 (open decision 3).
+- **Cost / risk:** whole-body tasks (30+ DoF, terrain, contacts, curriculum) may not fit in 800 lines per file; if so we split by concern *inside one directory per task* as the explicit, documented exception, still without managers. Decision point at stage 4 (open decision 3).
 
 ## 5. Playbook rules: where they live
 
@@ -106,16 +106,14 @@ See docs/playbook.md for the full mapping with status.
 
 See `AGENTS.md` and `rl.py` docstring. Example of the summary row an agent reads (from docs/results/2026-12-14_flatrl_wip-ppo-first/results.json): status ok, train_s 18.15, eval per condition {success, violation_rate, v_rmse_p95, peak_tau_p95, sat_frac_p95}.
 
-## 7. Toy -> mjlab physics -> wheelbase / biped path
+## 7. Toy -> mjlab physics -> later whole-body path
 
 | Stage | Task file | Physics | Expert | Gate to advance |
 |---|---|---|---|---|
-| 1 (done) | task_wheeled_pendulum.py | torch equations | LQR | Parity with mbc2rl on shared conditions; tests green |
+| 1 (done) | task_wheeled_pendulum.py | torch equations | LQR | Parity with the internal prototype on shared conditions; tests green |
 | 2 (v0.2) | task_wheeled_pendulum2.py (copy) | torch, harder (swing-up, sparse reward), stale-action, backlash/stiction state | MPC / swing-up + LQR | Init and DAgger effects measurable over 5 seeds |
 | 3 | task_wheeled_pendulum_mj.py | MuJoCo Warp via mjlab Simulation/Entity/Scene (no managers); same MJCF pendulum | LQR on the MJCF linearization | Expert ledger within noise of the torch toy; spike answers "do Simulation/Entity compose without managers?" |
-| 4 | task_wheelbase.py | mjlab physics, wheeled base + torso + arm, actuator model between request chain and sim | WBC/QP in the loop (residual slots) | Beats tuned admittance in the contact slot; ledger on holdout DR |
-| 5 | task_wheelbase_loco_manip.py (copy) | + wrist F/T model, contact-rich tasks | WBC + task layer | Shadow-mode logs match on hardware |
-| 6 | task_biped.py | terrain, pushes | MPC/WBC walking | Sim robustness, then hardware |
+| 4 | task_biped.py | terrain, pushes | MPC/WBC walking | Sim robustness on holdout DR |
 
 Tradeoffs of this path vs "just use mjlab managers now": slower to first whole-body task (we write reset/DR/observation code ourselves), faster to every iteration afterwards; if stage 3's spike fails, fall back to a thin adapter over mjlab's env that exposes the same VecEnv surface (still no manager configs in our task file).
 
@@ -126,22 +124,22 @@ Tradeoffs of this path vs "just use mjlab managers now": slower to first whole-b
 3. Rate/envelope/threshold constants become folklore; mitigation: they are config fields, written into config.json per run, and the baseline is re-run when they change.
 4. 250-line cap pushes helpers into task files; accepted.
 
-## 9. mbc2rl: frozen, not deleted
+## 9. Internal prototype
 
-mbc2rl v0.1 is **frozen** as the reference implementation and result source (tag `v0.1-final`, FROZEN.md pointing here, no new features). flatrl ports what is still needed (BC/DART/DAgger -> `algo_bc.py`, critic warm-up, sweeps, eval seed/reporting) and re-validates against mbc2rl's numbers (HISTORY.md) before mbc2rl is marked archived. Old mbc2rl experiment folders stay where they are (outside this repo). Nothing is deleted.
+flatrl began as an internal prototype. The prototype's toy results are preserved in docs/HISTORY.md so later ports can be checked against them. flatrl ports what is still needed (BC/DART/DAgger -> `algo_bc.py`, critic warm-up, sweeps, eval seed/reporting) and re-validates against those numbers.
 
 ## 10. Does it make agent work faster? Measured (details in docs/measurements.md)
 
-All timings are single runs on the author's RTX laptop (GPU idle at start), one editing agent's scripted edits, so read them as indicative, n = 1.
+All timings are single runs on one GPU workstation (GPU idle at start), one editing agent's scripted edits, so read them as indicative, n = 1.
 
-| Measure | mbc2rl (old layout) | flatrl (new) |
+| Measure | internal prototype (old layout) | flatrl (new) |
 |---|---|---|
 | Files edited to add a reward term | 2 (`wip.py` and `wip_fast.py` duplicate the reward) | 1 |
 | Edit hunks / lines (`git diff`) for the reward term | 2 hunks, +2/-2 | 2 hunks, +2/-2 |
 | Files edited to add a DR parameter (scale on wheel inertia) | 2 | 1 |
 | Hunks / lines for the DR parameter | 9 hunks, +9/-9 | 5 hunks, +5/-5 |
 | Lines in the files containing the env, reward, DR and eval | 402 lines in 3 files (`wip.py` 187, `wip_fast.py` 161, `evaluate.py` 54) | 266 lines in 1 file |
-| Python files / lines that make up a train+eval run | 20 files / 1,185 lines (rlpipe + scripts) | 7 files / 888 lines (incl. CLI and tests; 842 when measured) |
+| Python files / lines that make up a train+eval run | 20 files / 1,185 lines (prototype package + scripts) | 7 files / 888 lines (incl. CLI and tests; 842 when measured) |
 | Smoke check | 8.2 s (`smoke.py`, expert only, no training); 5.0 s (`speed_bench --iters 3 --quick`, trains, no assertions) | 6.0-6.8 s, 6 assertions: expert, stage log, PPO and APG train+eval+ckpt+metrics, diff |
 | Change -> comparable result (APG, 100 its, 4096 envs) | 51.4 s (train_dist only) / 82.3 s (with 6 conditions + 4 sweeps) | 52.5 s (6 conditions) / 57.0 s (8 conditions + tails + stage logs + ledger) |
 
@@ -151,9 +149,9 @@ Dogfooding found one real bug: adding a DR parameter broke `priv_dim` (hard-code
 
 ## 11. Open decisions
 
-1. **Name:** flatrl (recommended) vs keeping a descriptive internal name. "flat" can read as "flat terrain" in locomotion.
-2. **Repo location:** `robodreamer/flatrl` vs moving it into an organization later.
-3. **Whole-body task file size:** accept the documented exception (a per-task directory with env/reward/dr files, no managers) if the stage-4 wheelbase task exceeds ~800 lines?
+1. **Name:** flatrl. "flat" can read as "flat terrain" in locomotion.
+2. **Repo location:** `robodreamer/flatrl`.
+3. **Whole-body task file size:** accept the documented exception (a per-task directory with env/reward/dr files, no managers) if a later whole-body task exceeds ~800 lines?
 4. **mjlab dependency policy:** pin a commit and use `Simulation`/`Entity` directly (recommended), or wrap mjlab's env once behind the VecEnv surface?
 5. **W&B:** optional mirror only (recommended) vs primary tracker; needs a W&B account and API key decision.
-6. **Agent trials:** do we invest a day in a controlled comparison (same 5 tasks, agent on mbc2rl layout vs flatrl layout, count edits/tokens/failures)? It is the only way to substantiate the "agents are faster" claim beyond structure counts.
+6. **Agent trials:** a controlled comparison (same 5 tasks, agent on the old layout vs the flatrl layout, count edits/tokens/failures) is the only way to substantiate the "agents are faster" claim beyond structure counts.

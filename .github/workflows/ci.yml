@@ -32,6 +32,8 @@ jobs:
           pip install -e ".[dev]"
       - name: Ruff
         run: ruff check .
+      - name: Public hygiene (home paths and secret patterns)
+        run: python .github/scripts/check_public_hygiene.py
       - name: Smoke
         run: python rl.py smoke
       - name: Unit tests

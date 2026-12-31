@@ -4,19 +4,14 @@
  "status": "ok",
  "started": "2026-12-14T16:58:04",
  "git": {
-  "sha": "a5b0bcd",
-  "dirty": true
+  "sha": null,
+  "dirty": null
  },
  "prediction": "Fixed LQR baseline (same eval seed 123 as every run): train_dist ~0.69, holdout_dr ~0.22, param_shift ~0.32, latency_40ms ~0.62, as in the first flatrl baseline.",
  "config_path": "config.json",
  "task_name": "wip",
  "algo_name": "expert",
  "seed": 0,
- "wandb": {
-  "project": "flatrl",
-  "id": "x7tjm080",
-  "group": "wip-pipeline-v0.1-s0"
- },
  "eval": {
   "nominal": {
    "success": 1.0,

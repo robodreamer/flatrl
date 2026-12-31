@@ -4,19 +4,14 @@
  "status": "ok",
  "started": "2026-12-14T16:58:18",
  "git": {
-  "sha": "a5b0bcd",
-  "dirty": true
+  "sha": null,
+  "dirty": null
  },
  "prediction": "BC+DART (3 rounds) then DAgger (6 rounds) copies the LQR expert: every condition within +-0.04 success of the expert (train_dist 0.65-0.73, holdout_dr 0.18-0.26); v_rmse p95 within 10% of the expert; no robustness gain because labels are expert actions; train_s < 30 s.",
  "config_path": "config.json",
  "task_name": "wip",
  "algo_name": "bc",
  "seed": 0,
- "wandb": {
-  "project": "flatrl",
-  "id": "1jwy0awd",
-  "group": "wip-pipeline-v0.1-s0"
- },
  "eval": {
   "nominal": {
    "success": 1.0,

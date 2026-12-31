@@ -1,7 +1,7 @@
 """ALGORITHM: PPO, one file. Asymmetric actor-critic (actor sees deployable obs, critic sees privileged obs), GAE, adaptive-KL lr.
 Optional: residual-over-expert (action = expert + policy), annealed BC regularizer toward the expert, mirror-tied (odd) actor.
 Fine-tune from a distilled actor: init_from=<algo_bc ckpt> loads the actor weights; critic_warmup=K fits the critic with the actor frozen for K iters
-(mbc2rl "safeguarded" recipe = init_from + critic_warmup + small init_log_std + bc_coef0 annealed to 0 + capped lr).
+(prototype "safeguarded" recipe = init_from + critic_warmup + small init_log_std + bc_coef0 annealed to 0 + capped lr).
 Checkpoints: ckpt/it_XXXX.pt at every eval and ckpt/last.pt, plus a retained train-DR best when the guard is enabled.
 Contract: Cfg, train(env, cfg, expert, run, eval_fn) -> dict, load(path, env, expert, device) -> ctrl(od, env) -> (N,) request.
 Timeouts are treated as terminal (toy: 500-step episodes); revisit before long-horizon tasks.

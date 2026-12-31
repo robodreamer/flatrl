@@ -1,6 +1,6 @@
-"""ALGORITHM: analytic policy gradient through the differentiable torch env, one file (ported from mbc2rl apg.py).
+"""ALGORITHM: analytic policy gradient through the differentiable torch env, one file (ported from the internal prototype).
 Short horizon, no critic. Termination exact in the forward pass, sigmoid-smoothed in the backward pass (straight-through).
-Same contract as algo_ppo.py. Checkpoints: ckpt/it_XXXX.pt at every eval + ckpt/last.pt. Reached 0.90 train-dist success in ~4 s on the toy but had weaker tails (mbc2rl v0.1).
+Same contract as algo_ppo.py. Checkpoints: ckpt/it_XXXX.pt at every eval + ckpt/last.pt. Reached 0.90 train-dist success in ~4 s on the toy but had weaker tails (prototype).
 """
 import time
 from dataclasses import asdict, dataclass

@@ -4,11 +4,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "07gzbh47",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -30,11 +25,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "yga3tt1y",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -56,11 +46,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "kpjepb9y",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -82,11 +67,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "3o18xf3y",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -108,11 +88,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "yk295ftp",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -134,11 +109,6 @@
   "ckpt": "ckpt/it_0008.pt",
   "last": "it_0008",
   "score": 0.501953125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "hcgjsguh",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.51953125,
    "holdout_dr": 0.33544921875,
@@ -160,11 +130,6 @@
   "ckpt": "ckpt/it_0005.pt",
   "last": "it_0008",
   "score": 0.525390625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "y9hiubgt",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.51953125,
    "holdout_dr": 0.35546875,
@@ -191,11 +156,6 @@
   "ckpt": "ckpt/it_0005.pt",
   "last": "it_0008",
   "score": 0.517578125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "8u41vrew",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.5126953125,
    "holdout_dr": 0.32861328125,
@@ -222,11 +182,6 @@
   "ckpt": "ckpt/it_0008.pt",
   "last": "it_0008",
   "score": 0.5078125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "cm8yaxkz",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.50341796875,
    "holdout_dr": 0.36474609375,
@@ -248,11 +203,6 @@
   "ckpt": "ckpt/it_0004.pt",
   "last": "it_0008",
   "score": 0.521484375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "8ejqouvw",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.5205078125,
    "holdout_dr": 0.341796875,
@@ -279,11 +229,6 @@
   "ckpt": null,
   "last": null,
   "score": null,
-  "wandb": {
-   "project": "flatrl",
-   "id": "lttci9xx",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.498046875,
    "holdout_dr": 0.3427734375,
@@ -305,11 +250,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.478515625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "1kolx725",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.47314453125,
    "holdout_dr": 0.072265625,
@@ -336,11 +276,6 @@
   "ckpt": "ckpt/it_0225.pt",
   "last": "it_0299",
   "score": 0.63671875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "qsaxy708",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.7900390625,
    "holdout_dr": 0.56201171875,
@@ -367,11 +302,6 @@
   "ckpt": "ckpt/it_0275.pt",
   "last": "it_0299",
   "score": 0.642578125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "pyghrcrf",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.6513671875,
    "holdout_dr": 0.31640625,
@@ -398,11 +328,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.22265625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "dy43tp7w",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.32763671875,
    "holdout_dr": 0.01025390625,
@@ -424,11 +349,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.712890625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "l0wwj4e0",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.7138671875,
    "holdout_dr": 0.62353515625,
@@ -455,11 +375,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.21484375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "i1mcnnhd",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.22802734375,
    "holdout_dr": 0.080078125,
@@ -486,11 +401,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.580078125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "lhrafpfl",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.66064453125,
    "holdout_dr": 0.55859375,
@@ -512,11 +422,6 @@
   "ckpt": "ckpt/it_0250.pt",
   "last": "it_0299",
   "score": 0.7265625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "qe1cu0e5",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.712890625,
    "holdout_dr": 0.57470703125,
@@ -543,11 +448,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.76953125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "obnin35i",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.76025390625,
    "holdout_dr": 0.75927734375,
@@ -569,11 +469,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.564453125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "yl63ps4h",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.6298828125,
    "holdout_dr": 0.4931640625,
@@ -595,11 +490,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "sf4vzltb",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -621,11 +511,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "2f2nxzru",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -647,11 +532,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "yk0mhe4t",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -673,11 +553,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "gxgxa9l1",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -699,11 +574,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.0,
-  "wandb": {
-   "project": "flatrl",
-   "id": "83rfx868",
-   "group": "swingup-v0.2"
-  },
   "sel": {
    "train_dist": 0.0,
    "holdout_dr": 0.0,
@@ -725,11 +595,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.951171875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "nkz1l5gz",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.95068359375,
    "holdout_dr": 0.41650390625,
@@ -751,11 +616,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.951171875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "1go5084d",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.9541015625,
    "holdout_dr": 0.44287109375,
@@ -777,11 +637,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.94921875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "ktcx25lo",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.94873046875,
    "holdout_dr": 0.41259765625,
@@ -803,11 +658,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.947265625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "qwutc7nn",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.94970703125,
    "holdout_dr": 0.435546875,
@@ -829,11 +679,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.953125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "j2e0fkt3",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.95263671875,
    "holdout_dr": 0.42041015625,
@@ -860,11 +705,6 @@
   "ckpt": "ckpt/it_0008.pt",
   "last": "it_0008",
   "score": 0.66015625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "gdx4fjfe",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.689453125,
    "holdout_dr": 0.20849609375,
@@ -886,11 +726,6 @@
   "ckpt": "ckpt/it_0004.pt",
   "last": "it_0008",
   "score": 0.666015625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "8m1w89ob",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.67041015625,
    "holdout_dr": 0.201171875,
@@ -917,11 +752,6 @@
   "ckpt": "ckpt/it_0005.pt",
   "last": "it_0008",
   "score": 0.669921875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "vb2fqdsb",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.693359375,
    "holdout_dr": 0.2109375,
@@ -948,11 +778,6 @@
   "ckpt": "ckpt/it_0008.pt",
   "last": "it_0008",
   "score": 0.671875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "o03i4mp2",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.68896484375,
    "holdout_dr": 0.21044921875,
@@ -974,11 +799,6 @@
   "ckpt": "ckpt/it_0006.pt",
   "last": "it_0008",
   "score": 0.669921875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "v1hy7ehs",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.6826171875,
    "holdout_dr": 0.20556640625,
@@ -1005,11 +825,6 @@
   "ckpt": null,
   "last": null,
   "score": null,
-  "wandb": {
-   "project": "flatrl",
-   "id": "08e9up1d",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.68505859375,
    "holdout_dr": 0.2197265625,
@@ -1031,11 +846,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.88671875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "92u7zkxr",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.89453125,
    "holdout_dr": 0.40087890625,
@@ -1057,11 +867,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.955078125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "c2ys15af",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.974609375,
    "holdout_dr": 0.55126953125,
@@ -1083,11 +888,6 @@
   "ckpt": "ckpt/it_0225.pt",
   "last": "it_0299",
   "score": 0.880859375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "rbdpso67",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.95849609375,
    "holdout_dr": 0.64208984375,
@@ -1114,11 +914,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.919921875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "aa6vsasc",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.90478515625,
    "holdout_dr": 0.40283203125,
@@ -1140,11 +935,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.970703125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "bazbnuak",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.97607421875,
    "holdout_dr": 0.5615234375,
@@ -1166,11 +956,6 @@
   "ckpt": "ckpt/it_0250.pt",
   "last": "it_0299",
   "score": 0.93359375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "x4l9t2tq",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.92626953125,
    "holdout_dr": 0.55419921875,
@@ -1197,11 +982,6 @@
   "ckpt": "ckpt/it_0250.pt",
   "last": "it_0299",
   "score": 0.935546875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "deiznn4o",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.927734375,
    "holdout_dr": 0.47509765625,
@@ -1228,11 +1008,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.931640625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "afwphal8",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.94189453125,
    "holdout_dr": 0.4794921875,
@@ -1259,11 +1034,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.9609375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "d03b3ves",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.95751953125,
    "holdout_dr": 0.58447265625,
@@ -1290,11 +1060,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.82421875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "t66ihaop",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.83154296875,
    "holdout_dr": 0.5361328125,
@@ -1321,11 +1086,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.986328125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "95zp7c02",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.98681640625,
    "holdout_dr": 0.5986328125,
@@ -1347,11 +1107,6 @@
   "ckpt": "ckpt/it_0200.pt",
   "last": "it_0299",
   "score": 0.9765625,
-  "wandb": {
-   "project": "flatrl",
-   "id": "svfumkir",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.99658203125,
    "holdout_dr": 0.75146484375,
@@ -1378,11 +1133,6 @@
   "ckpt": "ckpt/it_0275.pt",
   "last": "it_0299",
   "score": 0.935546875,
-  "wandb": {
-   "project": "flatrl",
-   "id": "rgjp9gxr",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.951171875,
    "holdout_dr": 0.4462890625,
@@ -1409,11 +1159,6 @@
   "ckpt": "ckpt/it_0250.pt",
   "last": "it_0299",
   "score": 0.96484375,
-  "wandb": {
-   "project": "flatrl",
-   "id": "3h5ryk2n",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.970703125,
    "holdout_dr": 0.51611328125,
@@ -1440,11 +1185,6 @@
   "ckpt": "ckpt/it_0299.pt",
   "last": "it_0299",
   "score": 0.98828125,
-  "wandb": {
-   "project": "flatrl",
-   "id": "x516kzll",
-   "group": "wp-v0.2"
-  },
   "sel": {
    "train_dist": 0.9892578125,
    "holdout_dr": 0.6083984375,

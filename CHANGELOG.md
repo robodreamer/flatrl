@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Public-readiness cleanup: private prototype names, unpublished playbook sources, laptop details, W&B run IDs, and the pre-publication commit hash are removed or generalized. `tools/` is no longer git-ignored, because `rl.py` imports `tools.render_progress`.
 - Public snapshot of `main`: fresh history, machine-local paths replaced by `FLATRL_G1_XML` / `FLATRL_WARP_CACHE`, and private W&B run links removed from `docs/results/`.
 - Tasks on `main` beyond 0.2.0: `g1_velocity` (Unitree G1 velocity tracking on MuJoCo Warp), `g1_velocity_nabla`, and the Franka Panda tasks `franka_reach`, `franka_lift`, `franka_bottle`, `franka_cup_pyramid`, `franka_cable_insertion`, `franka_cable_insertion_v2` (ten registered tasks in total). G1 and Panda MJCFs are located through `FLATRL_G1_XML` and `FLATRL_PANDA_XML`.
 - Opt-in `supervisor.py` (fallback / hand-back for residual-over-expert controllers) and `actuator_realism.py` (calibrated actuator dynamics and per-world latency), both off by default.
@@ -28,7 +29,7 @@
 - **Checkpoints** `ckpt/it_XXXX.pt` at every eval (with `it`, `env_steps`) for per-checkpoint videos.
 - **Videos**: `rl.py render --run RUN --video [--scenario S] [--ckpt all] [--with OTHER_RUN] [--wandb]`, MuJoCo EGL offscreen. `task_wheeled_pendulum.mjcf()` builds the same wheeled pendulum as MJCF (slider + hinge + drive tendon); videos replay the torch states (physics truth = task file). Scripted `SCENARIOS` (push_latency, push_shift, nominal) give every controller the identical command and push sequence; `--with` renders side by side.
 - **Browser viewer**: `rl.py export --web DIR --runs label=RUN,...` writes ONNX actors (checked against torch, max err about 1e-6), the MJCF, a manifest and a torch reference trace; `export_web/` holds the static page (two lanes with identical pushes and parameters, sliders for latency, mass, COM, motor, friction, noise, presets) and `sim.js`, a JS port of the task physics. `check_parity.mjs` replays the torch trace in node: max state error about 1e-6 for all five exported policies.
-- **algo_bc.py**: BC with DART noise, then DAgger (port of mbc2rl distill). `algo_ppo`: `init_from` (fine-tune a BC actor) and `critic_warmup` (frozen actor).
+- **algo_bc.py**: BC with DART noise, then DAgger (port of the internal prototype). `algo_ppo`: `init_from` (fine-tune a BC actor) and `critic_warmup` (frozen actor).
 - `rl.py plot RUN...`: offline learning-curve PNG from metrics.jsonl (expert runs drawn as dashed baselines).
 - New optional extra `pip install -e ".[viewer]"` (wandb, mujoco, imageio, imageio-ffmpeg, onnx, onnxruntime, pillow); the core install is unchanged.
 - Smoke covers bc; new test for the MJCF and scenario script. Toy results of these runs are **not** promoted to defaults.
@@ -42,7 +43,7 @@
 
 ## 0.1.0 (2026-12-14)
 - Skeleton: `rl.py` (smoke/train/eval/diff/ls/render), `common.py`, `task_wip.py` (single-file wheeled-pendulum task), `expert_lqr.py`, `algo_ppo.py`, `algo_apg.py`, `test_flatrl.py`.
-- Port of mbc2rl v0.1 toy env and LQR expert. Parity: expert success within 0.003-0.023 of mbc2rl on the 6 shared conditions (different RNG streams; n=2048); APG reaches 0.90 train_dist in 4.25 / 4.45 s (seeds 0/1) vs 4.2 +- 0.1 s in mbc2rl v0.1.
+- Port of the internal prototype toy env and LQR expert. Parity: expert success within 0.003-0.023 of the prototype on the 6 shared conditions (different RNG streams; n=2048); APG reaches 0.90 train_dist in 4.25 / 4.45 s (seeds 0/1) vs 4.2 +- 0.1 s in the prototype.
 - Playbook hooks: staged action chain (request/clipped/filtered/delivered/applied) with optional rate limit and torque-speed envelope (both off by default for parity); named DR sets train/holdout; tail ledger (p50/p95/worst, violation rate, saturation); --predict stored with every run.
 - Found by dogfooding: priv_dim was hard-coded and broke when a DR parameter was added; now computed, with a test.
-- Lessons recorded in docs/: design, references, playbook mapping, measurements, mbc2rl history.
+- Lessons recorded in docs/: design, references, playbook mapping, measurements, prototype history.

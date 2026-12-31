@@ -28,7 +28,7 @@ class Sim:
 @dataclass
 class Act:                      # the action chain: request -> clip -> rate limit -> latency -> torque-speed envelope -> applied
     tau_max: float = 8.0
-    rate_limit: float = 2.0     # max |delta| of the normalized command per control step; 2.0 = off (parity with mbc2rl v0.1)
+    rate_limit: float = 2.0     # max |delta| of the normalized command per control step; 2.0 = off (parity with the internal prototype)
     w_free: float = 0.0         # envelope: torque limit falls linearly to 0 at this wheel speed (rad/s); 0 = off
 
 @dataclass

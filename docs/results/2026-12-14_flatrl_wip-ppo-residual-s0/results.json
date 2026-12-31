@@ -4,19 +4,14 @@
  "status": "ok",
  "started": "2026-12-14T17:01:11",
  "git": {
-  "sha": "a5b0bcd",
-  "dirty": true
+  "sha": null,
+  "dirty": null
  },
- "prediction": "Residual over LQR: it-0 at the expert level, final train_dist 0.95-0.98, best param_shift among the policies (~0.75; mbc2rl 0.785), lower ood_init (~0.83).",
+ "prediction": "Residual over LQR: it-0 at the expert level, final train_dist 0.95-0.98, best param_shift among the policies (~0.75; the internal prototype 0.785), lower ood_init (~0.83).",
  "config_path": "config.json",
  "task_name": "wip",
  "algo_name": "ppo",
  "seed": 0,
- "wandb": {
-  "project": "flatrl",
-  "id": "yusklxcy",
-  "group": "wip-pipeline-v0.1-s0"
- },
  "eval": {
   "nominal": {
    "success": 1.0,

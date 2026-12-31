@@ -189,7 +189,7 @@ flatrl is influenced by:
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md). Changes to defaults need a ledger comparison against the fixed baseline and a CHANGELOG note.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Changes to defaults need a ledger comparison against the fixed baseline and a CHANGELOG note. Community standards: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), [third-party notes](docs/third_party.md).
 
 ## License
 

@@ -16,7 +16,28 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Decide whether the owner-email check applies
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          # Enforce the owner email on pushes to main, and on pull requests opened by the owner.
+          # Outside contributor pull requests may use their own author and committer emails.
+          if [ "$EVENT_NAME" = "push" ]; then
+            echo "enforce=true" >> "$GITHUB_OUTPUT"
+            echo "push to main: enforcing owner commit identity"
+          elif [ "$PR_AUTHOR" = "$REPO_OWNER" ]; then
+            echo "enforce=true" >> "$GITHUB_OUTPUT"
+            echo "owner pull request: enforcing owner commit identity"
+          else
+            echo "enforce=false" >> "$GITHUB_OUTPUT"
+            echo "outside contributor pull request ($PR_AUTHOR): skipping owner-email check"
+          fi
       - name: Check out the checker
+        if: steps.gate.outputs.enforce == 'true'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: robodreamer/factory-core
@@ -27,6 +48,7 @@ jobs:
       # push to main: commits introduced by the push (before..sha). A new branch, or a push whose
       # `before` commit is not in the fetched history, falls back to every commit reachable from `sha`.
       - name: Choose the commit range
+        if: steps.gate.outputs.enforce == 'true'
         id: range
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -49,6 +71,7 @@ jobs:
           echo "range=$range" >> "$GITHUB_OUTPUT"
           echo "checking range: $range"
       - name: Check commit identity (author and committer)
+        if: steps.gate.outputs.enforce == 'true'
         env:
           ALLOWED_COMMIT_EMAILS: ${{ vars.ALLOWED_COMMIT_EMAILS || 'andypark.purdue@gmail.com' }}
           RANGE: ${{ steps.range.outputs.range }}

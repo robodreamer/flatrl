@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Community files: CONTRIBUTING.md, Contributor Covenant CODE_OF_CONDUCT.md, SECURITY.md, bug-report and feature-request issue forms, an updated PR template, and third-party notes. The commit-identity check now enforces the owner email on pushes to `main` and on the owner's own pull requests, so outside contributor PRs are not rejected for using a different email.
 - README rewritten for the first public prerelease: feature list, task table, hero figure from the stored v0.2 curves, measured smoke timing and test counts, a verified short CPU training path, G1/Panda asset and MuJoCo Warp setup, Citation, and Acknowledgments.
 
 ## 0.3.0 (prepared, not tagged): first public prerelease

@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem with install, smoke, training, eval, or docs.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please search existing issues first.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Commands, task, algorithm, and overrides.
+      render: shell
+      placeholder: |
+        python rl.py smoke
+        python rl.py train --task wheeled_pendulum --algo ppo --tag repro --predict "..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or traceback
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, CPU or GPU, torch version.
+      placeholder: Ubuntu 24.04, Python 3.12, CPU, torch 2.x
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I ran `python rl.py smoke` and `pytest -q` on a clean environment.
+          required: false
+        - label: I searched existing issues for a duplicate.
+          required: true

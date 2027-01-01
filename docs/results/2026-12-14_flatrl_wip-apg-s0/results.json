@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-apg-s0",
+ "status": "ok",
+ "started": "2026-12-14T17:02:17",
+ "git": {
+  "sha": null,
+  "dirty": null
+ },
+ "prediction": "APG: first eval >= 0.90 train_dist within ~5-7 s train time, final 0.92-0.95; holdout_dr 0.3-0.45, weaker tails than PPO scratch.",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "apg",
+ "seed": 0,
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.005859375,
+   "v_rmse_p95": 0.4966173768043518,
+   "peak_tau_p95": 6.743167877197266,
+   "sat_frac_p95": 0.0
+  },
+  "param_shift": {
+   "success": 0.4013671875,
+   "violation_rate": 0.6044921875,
+   "v_rmse_p95": 0.5309610962867737,
+   "peak_tau_p95": 5.206397533416748,
+   "sat_frac_p95": 0.0
+  },
+  "latency_40ms": {
+   "success": 1.0,
+   "violation_rate": 0.0166015625,
+   "v_rmse_p95": 0.5381293296813965,
+   "peak_tau_p95": 6.983872413635254,
+   "sat_frac_p95": 0.0
+  },
+  "pushes_40_80N": {
+   "success": 1.0,
+   "violation_rate": 0.7236328125,
+   "v_rmse_p95": 0.8265876770019531,
+   "peak_tau_p95": 6.863465309143066,
+   "sat_frac_p95": 0.0
+  },
+  "ood_init": {
+   "success": 0.98681640625,
+   "violation_rate": 0.10791015625,
+   "v_rmse_p95": 0.672583818435669,
+   "peak_tau_p95": 7.993053913116455,
+   "sat_frac_p95": 0.0020000000949949026
+  },
+  "train_dist": {
+   "success": 0.95068359375,
+   "violation_rate": 0.19873046875,
+   "v_rmse_p95": 0.6910699605941772,
+   "peak_tau_p95": 7.048834323883057,
+   "sat_frac_p95": 0.0
+  },
+  "holdout_dr": {
+   "success": 0.41650390625,
+   "violation_rate": 0.611328125,
+   "v_rmse_p95": 0.6252346634864807,
+   "peak_tau_p95": 6.92116117477417,
+   "sat_frac_p95": 0.0
+  },
+  "torque_speed": {
+   "success": 1.0,
+   "violation_rate": 0.005859375,
+   "v_rmse_p95": 0.4969736635684967,
+   "peak_tau_p95": 6.743167877197266,
+   "sat_frac_p95": 0.0
+  }
+ },
+ "eval_n": 2048,
+ "train_s": 85.02,
+ "env_steps": 58982400,
+ "final": {
+  "succ_train_dist": 0.951171875,
+  "eval/train_dist/success": 0.951171875,
+  "eval/train_dist/violation_rate": 0.19140625,
+  "eval/train_dist/v_rmse_p95": 0.6737942099571228,
+  "eval/train_dist/v_rmse_worst": 0.8948822617530823,
+  "eval/train_dist/sat_frac_p95": 0.0,
+  "eval/train_dist/peak_tau_p95": 7.005812168121338,
+  "eval/train_dist/rew_vel": 0.6865037679672241,
+  "eval/train_dist/rew_pos": 0.3058997094631195,
+  "eval/train_dist/rew_tilt": 0.8234606981277466,
+  "eval/train_dist/rew_thd": -0.1401684284210205,
+  "eval/train_dist/rew_act": -0.03488100320100784,
+  "eval/train_dist/rew_dact": -0.01239387784153223,
+  "eval/train_dist/rew_fall": -9.982431220123544e-05,
+  "succ_holdout_dr": 0.419921875,
+  "eval/holdout_dr/success": 0.419921875,
+  "eval/holdout_dr/violation_rate": 0.609375,
+  "eval/holdout_dr/v_rmse_p95": 0.6386567950248718,
+  "eval/holdout_dr/v_rmse_worst": 0.7654818892478943,
+  "eval/holdout_dr/sat_frac_p95": 0.0,
+  "eval/holdout_dr/peak_tau_p95": 7.020937442779541
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 130.7,
+ "finished": "2026-12-14T17:04:27",
+ "videos": {
+  "push_latency_it_0000.mp4": {
+   "fell_at": 1.22,
+   "steps": 61,
+   "v_rmse": 0.2548984178302767,
+   "ckpt": "it_0000",
+   "env_steps": 196608
+  },
+  "push_latency_it_0025.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8669743820151896,
+   "ckpt": "it_0025",
+   "env_steps": 5111808
+  },
+  "push_latency_it_0050.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7263424289259974,
+   "ckpt": "it_0050",
+   "env_steps": 10027008
+  },
+  "push_latency_it_0075.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7228819368276571,
+   "ckpt": "it_0075",
+   "env_steps": 14942208
+  },
+  "push_latency_it_0100.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7205224488781976,
+   "ckpt": "it_0100",
+   "env_steps": 19857408
+  },
+  "push_latency_it_0125.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7091203895878944,
+   "ckpt": "it_0125",
+   "env_steps": 24772608
+  },
+  "push_latency_it_0150.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7038672814053664,
+   "ckpt": "it_0150",
+   "env_steps": 29687808
+  },
+  "push_latency_it_0175.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7029150594580321,
+   "ckpt": "it_0175",
+   "env_steps": 34603008
+  },
+  "push_latency_it_0200.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7047670249787101,
+   "ckpt": "it_0200",
+   "env_steps": 39518208
+  },
+  "push_latency_it_0225.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.6989631569802195,
+   "ckpt": "it_0225",
+   "env_steps": 44433408
+  },
+  "push_latency_it_0250.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.6997862630961271,
+   "ckpt": "it_0250",
+   "env_steps": 49348608
+  },
+  "push_latency_it_0275.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.6999567952665225,
+   "ckpt": "it_0275",
+   "env_steps": 54263808
+  },
+  "push_latency_it_0299.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7003309152610994,
+   "ckpt": "it_0299",
+   "env_steps": 58982400
+  }
+ }
+}

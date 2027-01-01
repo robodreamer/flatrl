@@ -1,0 +1,1 @@
+Safeguarded fine-tune from the BC/DAgger actor: it-0 eval at the BC level (~0.68 train_dist), flat through the 20-iteration critic warm-up, then rises; final train_dist >= 0.90 but not clearly better than scratch (toy too easy; the internal prototype: scratch matched fine-tunes). Risk: late collapse (2 of 6 in the internal prototype) - watch the last 50 iterations.

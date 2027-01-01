@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]  # >= 77 for PEP 639 license / license-files
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flatrl"
+version = "0.3.0"
+description = "A flat, agent-friendly RL policy training framework: one file per task, one per algorithm, one CLI."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Andy Park", email = "andypark.purdue@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["torch", "numpy", "matplotlib"]
+keywords = ["reinforcement-learning", "robotics", "ppo", "domain-randomization", "sim-to-real", "agentic"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+nabla = ["nablaengine[torch]>=1.0.5"]   # g1_velocity_nabla + algo nablapo: differentiable NablaEngine physics (needs a CUDA 12.x nvcc once)
+viewer = ["wandb", "mujoco", "imageio", "imageio-ffmpeg", "onnx", "onnxruntime", "pillow"]   # W&B mirror, MuJoCo videos, ONNX export
+warp = ["mujoco", "mujoco-warp", "warp-lang"]   # GPU MuJoCo Warp tasks; needs a CUDA device at runtime
+
+[project.urls]
+Repository = "https://github.com/robodreamer/flatrl"
+
+[tool.setuptools]
+# Scripts, not a package: modules stay flat at the repo root and are run as `python rl.py ...` from a clone.
+# `pip install -e ".[dev]"` installs the dependencies (and registers the repo); no module list to maintain when files are added.
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160   # flat files use dense one-liners on purpose
+
+[tool.ruff.lint]
+select = ["E9", "F", "I"]

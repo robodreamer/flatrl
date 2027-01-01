@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-apg-first",
+ "status": "ok",
+ "started": "2026-12-14T14:23:35",
+ "git": {
+  "sha": null,
+  "dirty": null
+ },
+ "prediction": "APG from scratch reaches >=0.85 train_dist in <10s train time as in the internal prototype (4.2s to 0.90); holdout_dr worse than train_dist; tails (p95 v_rmse) worse than PPO",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "apg",
+ "seed": 0,
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.005859375,
+   "v_rmse_p95": 0.4966173768043518,
+   "peak_tau_p95": 6.743167877197266,
+   "sat_frac_p95": 0.0
+  },
+  "param_shift": {
+   "success": 0.4013671875,
+   "violation_rate": 0.6044921875,
+   "v_rmse_p95": 0.5309610962867737,
+   "peak_tau_p95": 5.206397533416748,
+   "sat_frac_p95": 0.0
+  },
+  "latency_40ms": {
+   "success": 1.0,
+   "violation_rate": 0.0166015625,
+   "v_rmse_p95": 0.5381293296813965,
+   "peak_tau_p95": 6.983872413635254,
+   "sat_frac_p95": 0.0
+  },
+  "pushes_40_80N": {
+   "success": 1.0,
+   "violation_rate": 0.7236328125,
+   "v_rmse_p95": 0.8265876770019531,
+   "peak_tau_p95": 6.863465309143066,
+   "sat_frac_p95": 0.0
+  },
+  "ood_init": {
+   "success": 0.98681640625,
+   "violation_rate": 0.10791015625,
+   "v_rmse_p95": 0.672583818435669,
+   "peak_tau_p95": 7.993053913116455,
+   "sat_frac_p95": 0.0020000000949949026
+  },
+  "train_dist": {
+   "success": 0.95068359375,
+   "violation_rate": 0.19873046875,
+   "v_rmse_p95": 0.6910699605941772,
+   "peak_tau_p95": 7.048834323883057,
+   "sat_frac_p95": 0.0
+  },
+  "holdout_dr": {
+   "success": 0.41650390625,
+   "violation_rate": 0.611328125,
+   "v_rmse_p95": 0.6252346634864807,
+   "peak_tau_p95": 6.92116117477417,
+   "sat_frac_p95": 0.0
+  },
+  "torque_speed": {
+   "success": 1.0,
+   "violation_rate": 0.005859375,
+   "v_rmse_p95": 0.4969736635684967,
+   "peak_tau_p95": 6.743167877197266,
+   "sat_frac_p95": 0.0
+  }
+ },
+ "eval_n": 2048,
+ "train_s": 79.54,
+ "env_steps": 58982400,
+ "final": {
+  "succ_train_dist": 0.951171875,
+  "succ_holdout_dr": 0.419921875
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 125.0,
+ "finished": "2026-12-14T14:25:40"
+}

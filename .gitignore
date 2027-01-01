@@ -1,0 +1,19 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npz
+*.mp4
+runs/
+experiments/
+.pytest_cache/
+
+# uv lockfile is not committed (torch wheels are platform specific)
+uv.lock
+.ruff_cache/
+*.egg-info/
+wandb/
+.wandb_key
+node_modules/

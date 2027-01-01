@@ -1,0 +1,1 @@
+BC+DART (3 rounds) then DAgger (6 rounds) copies the LQR expert: every condition within +-0.04 success of the expert (train_dist 0.65-0.73, holdout_dr 0.18-0.26); v_rmse p95 within 10% of the expert; no robustness gain because labels are expert actions; train_s < 30 s.

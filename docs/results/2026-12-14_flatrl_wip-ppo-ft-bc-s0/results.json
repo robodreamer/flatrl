@@ -1,0 +1,219 @@
+{
+ "schema": 1,
+ "name": "2026-12-14_flatrl_wip-ppo-ft-bc-s0",
+ "status": "ok",
+ "started": "2026-12-14T17:00:04",
+ "git": {
+  "sha": null,
+  "dirty": null
+ },
+ "prediction": "Safeguarded fine-tune from the BC/DAgger actor: it-0 eval at the BC level (~0.68 train_dist), flat through the 20-iteration critic warm-up, then rises; final train_dist >= 0.90 but not clearly better than scratch (toy too easy; the internal prototype: scratch matched fine-tunes). Risk: late collapse (2 of 6 in the internal prototype) - watch the last 50 iterations.",
+ "config_path": "config.json",
+ "task_name": "wip",
+ "algo_name": "ppo",
+ "seed": 0,
+ "eval": {
+  "nominal": {
+   "success": 1.0,
+   "violation_rate": 0.02197265625,
+   "v_rmse_p95": 0.54840087890625,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.004000000189989805
+  },
+  "param_shift": {
+   "success": 0.51171875,
+   "violation_rate": 0.494140625,
+   "v_rmse_p95": 0.5206261873245239,
+   "peak_tau_p95": 5.599999904632568,
+   "sat_frac_p95": 0.024000000208616257
+  },
+  "latency_40ms": {
+   "success": 0.96484375,
+   "violation_rate": 0.07275390625,
+   "v_rmse_p95": 0.581998348236084,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.035999998450279236
+  },
+  "pushes_40_80N": {
+   "success": 0.98876953125,
+   "violation_rate": 0.70654296875,
+   "v_rmse_p95": 0.8158442378044128,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.00800000037997961
+  },
+  "ood_init": {
+   "success": 0.96142578125,
+   "violation_rate": 0.15283203125,
+   "v_rmse_p95": 0.6868367195129395,
+   "peak_tau_p95": 8.0,
+   "sat_frac_p95": 0.024000000208616257
+  },
+  "train_dist": {
+   "success": 0.89453125,
+   "violation_rate": 0.28125,
+   "v_rmse_p95": 0.7115902304649353,
+   "peak_tau_p95": 8.933978080749512,
+   "sat_frac_p95": 0.03689990192651749
+  },
+  "holdout_dr": {
+   "success": 0.40087890625,
+   "violation_rate": 0.62060546875,
+   "v_rmse_p95": 0.6037795543670654,
+   "peak_tau_p95": 7.799680709838867,
+   "sat_frac_p95": 0.03799999877810478
+  },
+  "torque_speed": {
+   "success": 0.9462890625,
+   "violation_rate": 0.06103515625,
+   "v_rmse_p95": 0.5055116415023804,
+   "peak_tau_p95": 7.701603889465332,
+   "sat_frac_p95": 0.004000000189989805
+  }
+ },
+ "eval_n": 2048,
+ "train_s": 18.86,
+ "env_steps": 19660800,
+ "final": {
+  "succ_train_dist": 0.896484375,
+  "eval/train_dist/success": 0.896484375,
+  "eval/train_dist/violation_rate": 0.27734375,
+  "eval/train_dist/v_rmse_p95": 0.6993155479431152,
+  "eval/train_dist/v_rmse_worst": 0.8514620065689087,
+  "eval/train_dist/sat_frac_p95": 0.03200000151991844,
+  "eval/train_dist/peak_tau_p95": 8.900797843933105,
+  "eval/train_dist/rew_vel": 0.6184860467910767,
+  "eval/train_dist/rew_pos": 0.35114729404449463,
+  "eval/train_dist/rew_tilt": 0.8203550577163696,
+  "eval/train_dist/rew_thd": -0.21254536509513855,
+  "eval/train_dist/rew_act": -0.05177045986056328,
+  "eval/train_dist/rew_dact": -0.019300492480397224,
+  "eval/train_dist/rew_fall": -0.0002172051026718691,
+  "succ_holdout_dr": 0.400390625,
+  "eval/holdout_dr/success": 0.400390625,
+  "eval/holdout_dr/violation_rate": 0.6171875,
+  "eval/holdout_dr/v_rmse_p95": 0.587609052658081,
+  "eval/holdout_dr/v_rmse_worst": 0.7588525414466858,
+  "eval/holdout_dr/sat_frac_p95": 0.03360000625252724,
+  "eval/holdout_dr/peak_tau_p95": 7.78394889831543
+ },
+ "ckpt": "ckpt/last.pt",
+ "wall_s": 63.7,
+ "finished": "2026-12-14T17:01:07",
+ "videos": {
+  "push_latency_it_0000.mp4": {
+   "fell_at": 4.359999999999999,
+   "steps": 218,
+   "v_rmse": 1.2597843263770414,
+   "ckpt": "it_0000",
+   "env_steps": 65536
+  },
+  "push_latency_it_0025.mp4": {
+   "fell_at": 1.6600000000000001,
+   "steps": 83,
+   "v_rmse": 0.9979852322708075,
+   "ckpt": "it_0025",
+   "env_steps": 1703936
+  },
+  "push_latency_it_0050.mp4": {
+   "fell_at": 6.66,
+   "steps": 333,
+   "v_rmse": 1.2528721940529353,
+   "ckpt": "it_0050",
+   "env_steps": 3342336
+  },
+  "push_latency_it_0075.mp4": {
+   "fell_at": 11.92,
+   "steps": 596,
+   "v_rmse": 1.3261261662096997,
+   "ckpt": "it_0075",
+   "env_steps": 4980736
+  },
+  "push_latency_it_0100.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8007250849077963,
+   "ckpt": "it_0100",
+   "env_steps": 6619136
+  },
+  "push_latency_it_0125.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8122742621865462,
+   "ckpt": "it_0125",
+   "env_steps": 8257536
+  },
+  "push_latency_it_0150.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8719243315417122,
+   "ckpt": "it_0150",
+   "env_steps": 9895936
+  },
+  "push_latency_it_0175.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8307917538608826,
+   "ckpt": "it_0175",
+   "env_steps": 11534336
+  },
+  "push_latency_it_0200.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8083065951641212,
+   "ckpt": "it_0200",
+   "env_steps": 13172736
+  },
+  "push_latency_it_0225.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8060477040983212,
+   "ckpt": "it_0225",
+   "env_steps": 14811136
+  },
+  "push_latency_it_0250.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7660154903103022,
+   "ckpt": "it_0250",
+   "env_steps": 16449536
+  },
+  "push_latency_it_0275.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.8259915118545094,
+   "ckpt": "it_0275",
+   "env_steps": 18087936
+  },
+  "push_latency_it_0299.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7814695465058966,
+   "ckpt": "it_0299",
+   "env_steps": 19660800
+  },
+  "push_latency_last_vs_2026-12-14_flatrl_wip-expert-baseline-wb.mp4": {
+   "fell_at": null,
+   "steps": 600,
+   "v_rmse": 0.7814695465058966,
+   "other": {
+    "fell_at": 4.54,
+    "steps": 227,
+    "v_rmse": 1.291879671176955
+   },
+   "ckpt": "last",
+   "env_steps": 19660800
+  },
+  "push_shift_last_vs_2026-12-14_flatrl_wip-expert-baseline-wb.mp4": {
+   "fell_at": 4.56,
+   "steps": 228,
+   "v_rmse": 0.9679066745174255,
+   "other": {
+    "fell_at": 1.74,
+    "steps": 87,
+    "v_rmse": 0.6117029725978499
+   },
+   "ckpt": "last",
+   "env_steps": 19660800
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "task_name": "wip",
+ "algo_name": "bc",
+ "seed": 0,
+ "device": "cuda",
+ "task": {
+  "sim": {
+   "dt": 0.005,
+   "decimation": 4,
+   "episode_s": 10.0,
+   "M": 10.0,
+   "l": 0.4,
+   "Ib": 0.4,
+   "mw": 1.0,
+   "r": 0.1,
+   "Iw": 0.005,
+   "b_x": 0.5,
+   "b_j": 0.05,
+   "g": 9.81,
+   "fall_angle": 0.8
+  },
+  "act": {
+   "tau_max": 8.0,
+   "rate_limit": 2.0,
+   "w_free": 0.0
+  },
+  "rew": {
+   "vel": 1.0,
+   "pos": 0.5,
+   "tilt": 0.3,
+   "thd": 0.005,
+   "act": 0.05,
+   "dact": 0.1,
+   "fall": 10.0
+  },
+  "cmd": {
+   "v_max": 1.0,
+   "zero_prob": 0.2,
+   "resample_s": [
+    2.0,
+    4.0
+   ]
+  },
+  "push": {
+   "on": true,
+   "force": [
+    0.0,
+    60.0
+   ],
+   "interval_s": [
+    1.5,
+    3.0
+   ],
+   "dur_s": 0.2
+  },
+  "init": {
+   "theta": 0.1,
+   "thetadot": 0.3,
+   "xdot": 0.3
+  },
+  "obs": {
+   "hist": 3,
+   "noise_scale": 1.0,
+   "xerr_clip": 0.5
+  },
+  "fix": {
+   "mass": null,
+   "com": null,
+   "motor": null,
+   "fric": null,
+   "latency": null
+  },
+  "dr": "train",
+  "num_envs": 4096,
+  "seed": 0
+ },
+ "algo": {
+  "dart_rounds": 3,
+  "dart_noise": 0.2,
+  "dagger_rounds": 6,
+  "beta0": 0.5,
+  "beta_decay": 0.5,
+  "collect_steps": 125,
+  "fit_steps": 600,
+  "bs": 8192,
+  "lr": 0.001,
+  "max_samples": 6000000,
+  "hidden": [
+   256,
+   128
+  ],
+  "eval_every": 1,
+  "budget_s": 0.0,
+  "iters": 0
+ }
+}

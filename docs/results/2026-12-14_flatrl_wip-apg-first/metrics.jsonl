@@ -1,0 +1,13 @@
+{"step": 0, "t": 4.1, "train_s": 0.5, "env_steps": 196608, "loss": -0.2846594452857971, "succ_train_dist": 0.0, "succ_holdout_dr": 0.0}
+{"step": 25, "t": 12.83, "train_s": 6.79, "env_steps": 5111808, "loss": -0.5049527883529663, "succ_train_dist": 0.9375, "succ_holdout_dr": 0.31640625}
+{"step": 50, "t": 21.44, "train_s": 13.01, "env_steps": 10027008, "loss": -0.7844069004058838, "succ_train_dist": 0.91796875, "succ_holdout_dr": 0.322265625}
+{"step": 75, "t": 30.91, "train_s": 19.33, "env_steps": 14942208, "loss": -0.7973440885543823, "succ_train_dist": 0.935546875, "succ_holdout_dr": 0.3515625}
+{"step": 100, "t": 39.93, "train_s": 25.79, "env_steps": 19857408, "loss": -0.8285157680511475, "succ_train_dist": 0.931640625, "succ_holdout_dr": 0.337890625}
+{"step": 125, "t": 48.84, "train_s": 32.24, "env_steps": 24772608, "loss": -0.8219844698905945, "succ_train_dist": 0.94921875, "succ_holdout_dr": 0.40625}
+{"step": 150, "t": 58.17, "train_s": 38.84, "env_steps": 29687808, "loss": -0.7839072942733765, "succ_train_dist": 0.94921875, "succ_holdout_dr": 0.4140625}
+{"step": 175, "t": 67.38, "train_s": 45.4, "env_steps": 34603008, "loss": -0.8152453303337097, "succ_train_dist": 0.951171875, "succ_holdout_dr": 0.41796875}
+{"step": 200, "t": 76.57, "train_s": 51.99, "env_steps": 39518208, "loss": -0.820689857006073, "succ_train_dist": 0.947265625, "succ_holdout_dr": 0.3984375}
+{"step": 225, "t": 86.19, "train_s": 59.17, "env_steps": 44433408, "loss": -0.8315519094467163, "succ_train_dist": 0.95703125, "succ_holdout_dr": 0.44140625}
+{"step": 250, "t": 95.41, "train_s": 65.77, "env_steps": 49348608, "loss": -0.824851393699646, "succ_train_dist": 0.951171875, "succ_holdout_dr": 0.4296875}
+{"step": 275, "t": 104.42, "train_s": 72.38, "env_steps": 54263808, "loss": -0.8112492561340332, "succ_train_dist": 0.951171875, "succ_holdout_dr": 0.4140625}
+{"step": 299, "t": 114.04, "train_s": 79.54, "env_steps": 58982400, "loss": -0.8176801204681396, "succ_train_dist": 0.951171875, "succ_holdout_dr": 0.419921875}
